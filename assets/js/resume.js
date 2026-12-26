@@ -29,8 +29,10 @@
       "&body=" + encodeURIComponent(lines.join("\n"));
     send.disabled = true;
     status.textContent = zh ? "发送中…" : "Sending…";
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 10000);
     fetch("https://formsubmit.co/ajax/" + EMAIL, {
-      method: "POST",
+      method: "POST", signal: ctl ? ctl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         _subject: "Résumé request from " + who,

@@ -111,3 +111,39 @@
     document.querySelectorAll("video.loop").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
   }
 })();
+
+/* Email links: small menu (copy / Gmail / Outlook / mail app) instead of jumping straight to the Mail app */
+(function () {
+  var zh = /^zh/.test(document.documentElement.lang);
+  var L = zh ? { copy: "复制邮箱", copied: "已复制", gmail: "用 Gmail 写信", outlook: "用 Outlook 写信", app: "用邮件应用" }
+             : { copy: "Copy address", copied: "Copied", gmail: "Write in Gmail", outlook: "Write in Outlook", app: "Open mail app" };
+  var menu = null;
+  function close() { if (menu) { menu.remove(); menu = null; } }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || a.closest(".mail-menu") || a.closest(".cv-status")) { if (menu && !(e.target.closest && e.target.closest(".mail-menu"))) close(); return; }
+    e.preventDefault(); close();
+    var addr = a.getAttribute("href").slice(7).split("?")[0];
+    menu = document.createElement("div"); menu.className = "mail-menu"; menu.setAttribute("role", "menu");
+    menu.innerHTML =
+      '<p class="mm-addr">' + addr + '</p>' +
+      '<button type="button" class="mm-copy">' + L.copy + '</button>' +
+      '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) + '" target="_blank" rel="noopener">' + L.gmail + '</a>' +
+      '<a href="https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent(addr) + '" target="_blank" rel="noopener">' + L.outlook + '</a>' +
+      '<a href="mailto:' + addr + '" class="mm-app">' + L.app + '</a>';
+    document.body.appendChild(menu);
+    var r = a.getBoundingClientRect(), w = menu.offsetWidth;
+    var left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+    var top = r.bottom + 8; if (top + menu.offsetHeight > window.innerHeight - 8) top = r.top - menu.offsetHeight - 8;
+    menu.style.left = left + "px"; menu.style.top = top + "px";
+    menu.querySelector(".mm-copy").addEventListener("click", function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(addr) : Promise.reject()).catch(function () {
+        var t = document.createElement("textarea"); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (x) {} t.remove();
+      }).then(function () { b.textContent = L.copied + " ✓"; setTimeout(close, 900); });
+    });
+    menu.querySelectorAll("a").forEach(function (x) { x.addEventListener("click", function () { setTimeout(close, 50); }); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, { passive: true });
+})();
