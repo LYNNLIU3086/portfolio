@@ -31,14 +31,14 @@
     status.textContent = zh ? "发送中…" : "Sending…";
     var ctl = window.AbortController ? new AbortController() : null;
     if (ctl) setTimeout(function () { ctl.abort(); }, 10000);
-    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST", signal: ctl ? ctl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        _subject: "Résumé request from " + who,
-        _template: "table",
-        _captcha: "false",
-        _replyto: mail,
+        access_key: "58f6e95a-5868-42f7-b70b-07e9645c5e63",
+        subject: "Résumé request from " + who,
+        from_name: "Lynn Liu portfolio",
+        replyto: mail,
         name: who, email: mail, company: company || "-", role: role || "-"
       })
     }).then(function (r) { return r.json(); }).then(function (res) {
