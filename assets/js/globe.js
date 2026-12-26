@@ -64,7 +64,7 @@
     var pts = new T.Points(g, new T.PointsMaterial({ size: size, color: color, map: tex, transparent: true, alphaTest: 0.5 }));
     world.add(pts); return pts;
   }
-  var halo = pinLayer(bigPos.concat(smallPos), 0.26, 0xffd2a6);
+  var halo = pinLayer(bigPos.concat(smallPos), 0.3, 0x2f4cff);
   halo.material.map = glow; halo.material.opacity = 0.75; halo.material.alphaTest = 0; halo.material.depthWrite = false;
   halo.material.blending = T.AdditiveBlending;
   var small = pinLayer(smallPos, 0.06, 0xfff3e6);
@@ -76,10 +76,10 @@
     landGlow.color.setHex(dark ? 0xffffff : 0x2b4ae8); landGlow.opacity = dark ? 0.22 : 0.07;
     landGlow.blending = dark ? T.AdditiveBlending : T.NormalBlending; landGlow.needsUpdate = true;
     landDot.color.setHex(dark ? 0xffffff : 0x3a55e6);
-    halo.material.color.setHex(dark ? 0xffd2a6 : 0xff8a3d); halo.material.opacity = dark ? 0.75 : 0.35;
+    halo.material.color.setHex(dark ? 0x6f8cff : 0x2f4cff); halo.material.opacity = dark ? 0.9 : 0.42;
     halo.material.blending = dark ? T.AdditiveBlending : T.NormalBlending; halo.material.needsUpdate = true;
-    small.material.color.setHex(dark ? 0xfff3e6 : 0xf07a2e);
-    big.material.color.setHex(dark ? 0xffffff : 0xe2601c);
+    small.material.color.setHex(dark ? 0xdfe6ff : 0x14267a);
+    big.material.color.setHex(dark ? 0xffffff : 0x0b1a66);
   }
   applyTheme();
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
