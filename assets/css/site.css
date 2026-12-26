@@ -1287,3 +1287,17 @@ html.dark .mail-menu{background:#16171b;border-color:#26282e}
 html.dark .mail-menu button,html.dark .mail-menu a{color:#eee}
 html.dark .mail-menu button:hover,html.dark .mail-menu a:hover{background:rgba(255,255,255,.08)}
 
+
+/* ---------- mobile fixes ---------- */
+.globe canvas { width: 100% !important; height: 100% !important; }
+.globe-fig, .globe { min-width: 0; max-width: 100%; }
+@media (max-width: 900px) {
+  .about-hero, body.about .about-hero, .play-hero, .home-hero { grid-template-columns: minmax(0, 1fr); }
+  .intro-line { overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; width: max-content; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: none; white-space: nowrap; padding: 6px 12px; font-size: 14px; }
+}
+.c-list .c-k { white-space: nowrap; margin-right: 16px; }
