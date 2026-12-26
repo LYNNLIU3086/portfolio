@@ -18,24 +18,18 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    var data = new URLSearchParams(new FormData(form)).toString();
-    send.disabled = true;
-    status.textContent = zh ? "发送中…" : "Sending…";
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: data
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      var who = form.elements.email.value;
-      form.hidden = true;
-      btn.disabled = true; btn.setAttribute("aria-expanded", "false");
-      done.textContent = zh ? "谢谢！简历会马上发到 " + who + "。" : "Thanks. My résumé is on its way to " + who + ".";
-      done.hidden = false;
-    }).catch(function () {
-      send.disabled = false;
-      var link = "<a href=\"mailto:" + EMAIL + "?subject=R%C3%A9sum%C3%A9%20request\">" + EMAIL + "</a>";
-      status.innerHTML = zh ? "没有发送成功，你也可以直接发邮件到 " + link + "。" : "That didn't go through. You can email me at " + link + " instead.";
-    });
+    var f = form.elements;
+    if (f["company-site"] && f["company-site"].value) return;
+    var who = f.name.value.trim(), mail = f.email.value.trim();
+    var lines = ["Hi Lynn,", "", "I'd like to see your résumé.", "",
+      "Name: " + who, "Email: " + mail];
+    if (f.company.value.trim()) lines.push("Company or studio: " + f.company.value.trim());
+    if (f.role.value.trim()) lines.push("Role: " + f.role.value.trim());
+    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Résumé request from " + who) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+    window.location.href = href;
+    status.innerHTML = zh
+      ? "你的邮件应用会打开一封写好的请求，点发送就行。没有打开的话，直接发邮件到 <a href=\"" + href + "\">" + EMAIL + "</a>。"
+      : "Your email app should open with the request ready. Just press send. If it didn't open, email <a href=\"" + href + "\">" + EMAIL + "</a>.";
   });
 })();
