@@ -21,15 +21,38 @@
     var f = form.elements;
     if (f["company-site"] && f["company-site"].value) return;
     var who = f.name.value.trim(), mail = f.email.value.trim();
-    var lines = ["Hi Lynn,", "", "I'd like to see your résumé.", "",
-      "Name: " + who, "Email: " + mail];
-    if (f.company.value.trim()) lines.push("Company or studio: " + f.company.value.trim());
-    if (f.role.value.trim()) lines.push("Role: " + f.role.value.trim());
-    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Résumé request from " + who) +
+    var company = f.company.value.trim(), role = f.role.value.trim();
+    var lines = ["Hi Lynn,", "", "I'd like to see your résumé.", "", "Name: " + who, "Email: " + mail];
+    if (company) lines.push("Company or studio: " + company);
+    if (role) lines.push("Role: " + role);
+    var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Résumé request from " + who) +
       "&body=" + encodeURIComponent(lines.join("\n"));
-    window.location.href = href;
-    status.innerHTML = zh
-      ? "你的邮件应用会打开一封写好的请求，点发送就行。没有打开的话，直接发邮件到 <a href=\"" + href + "\">" + EMAIL + "</a>。"
-      : "Your email app should open with the request ready. Just press send. If it didn't open, email <a href=\"" + href + "\">" + EMAIL + "</a>.";
+    send.disabled = true;
+    status.textContent = zh ? "发送中…" : "Sending…";
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "Résumé request from " + who,
+        _template: "table",
+        _captcha: "false",
+        _replyto: mail,
+        name: who, email: mail, company: company || "-", role: role || "-"
+      })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (String(res.success) !== "true") throw new Error(res.message || "failed");
+      form.hidden = true;
+      btn.disabled = true; btn.setAttribute("aria-expanded", "false");
+      done.textContent = zh
+        ? "谢谢！我收到了你的请求，会尽快把简历发到 " + mail + "。"
+        : "Thanks! I've got your request and will send my résumé to " + mail + " soon.";
+      done.hidden = false;
+    }).catch(function () {
+      send.disabled = false;
+      var link = "<a href=\"" + mailto + "\">" + EMAIL + "</a>";
+      status.innerHTML = zh
+        ? "没有发送成功，你也可以直接发邮件到 " + link + "。"
+        : "That didn't go through. You can email me at " + link + " instead.";
+    });
   });
 })();
