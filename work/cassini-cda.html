@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassini CDA, Lynn Liu</title>
+<meta name="claude:search" content="Personal portfolio website for a creative technologist, with a filterable grid of project case studies, a playground page and an about page. Light grey minimal layout with large images.">
+<meta name="description" content="A scrollytelling piece that maps all 6,881 dust grains Cassini&#x27;s Cosmic Dust Analyzer caught around Saturn over thirteen years.">
+<meta property="og:title" content="Cassini CDA, Lynn Liu">
+<meta property="og:description" content="A scrollytelling piece that maps all 6,881 dust grains Cassini&#x27;s Cosmic Dust Analyzer caught around Saturn over thirteen years.">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/work/cassini-cda.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="case" style="--blue:#b8860b">
+<header class="site-head">
+  <a class="wordmark" href="../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><span class="wm-text">Lynn Liu</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html" aria-current="page">Work</a>
+    <a href="../playground.html">Playground</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="head-right">
+    <p class="head-contact"><a href="mailto:lynn1881073@gmail.com">Email<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a></p>
+    <button type="button" class="lamp" aria-pressed="false" data-off="Turn the lights off" data-on="Turn the lights on" aria-label="Turn the lights off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="lang" href="../zh/work/cassini-cda.html" hreflang="zh-Hans" title="中文">ZH</a>
+  </div>
+</header>
+<main class="cs-page">
+<aside class="cs-side">
+  <a class="back" href="../index.html">Work</a>
+  <nav class="cs-toc" aria-label="Sections"><ol><li><a href="#s1">The question</a></li><li><a href="#s2">The dataset</a></li><li><a href="#s3">Key decisions</a></li><li><a href="#s4">How visitors move through it</a></li><li><a href="#s5">Design details</a></li><li><a href="#s6">Inside the tool</a></li><li><a href="#s7">Feedback</a></li></ol></nav>
+</aside>
+<article class="cs-main">
+  <header class="cs-head">
+    <div class="cs-head-top">
+      <div>
+        <p class="cs-eyebrow"><span>Data visualization</span><span>2026</span><span class="status">Caltech</span></p>
+        <h1 class="cs-title">Cassini CDA</h1>
+        <p class="cs-sum">A scrollytelling piece that maps all 6,881 dust grains Cassini&#x27;s Cosmic Dust Analyzer caught around Saturn over thirteen years.</p>
+      </div>
+      
+    </div>
+  </header>
+  
+  <dl class="cs-facts"><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Context</dt><dd>Scientific Data Visualization, Caltech CS course</dd></div><div><dt>Data</dt><dd>ESA Planetary Science Archive, Cassini CDA team</dd></div><div><dt>Year</dt><dd>Jan to Apr 2026</dd></div></dl>
+  <div class="cs">
+<figure class="cs-fig wide"><div class="embed"><iframe src="../work/cassini-viz/index.html" title="Cassini CDA, interactive view" sandbox="allow-scripts allow-popups" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>Scroll inside the window, then enter the visualization to explore all 6,881 grains. <a class="vlink" href="../work/cassini-viz/index.html" target="_blank" rel="noopener">Open full screen ↗</a></figcaption></figure>
+<section class="cs-text" id="s1"><h2 class="cs-label"><span>The question</span></h2><div class="cs-body"><p class="cs-lead">Cassini&#x27;s dust analyzer recorded every grain that hit it for thirteen years. The record sat in an archive, and no one had seen all of it at once.</p><div class="stats"><div class="stat"><p class="stat-n">6,881</p><p class="stat-l">dust impacts recorded by the Cosmic Dust Analyzer.</p></div><div class="stat"><p class="stat-n">294</p><p class="stat-l">orbits of Saturn, from 2004 to 2017.</p></div><div class="stat"><p class="stat-n">12</p><p class="stat-l">chemical categories, from water ice to salts and organics.</p></div></div></div></section>
+<section class="cs-text" id="s2"><h2 class="cs-label"><span>The dataset</span></h2><div class="cs-body"><p class="cs-lead2">Every row is one dust grain that hit the Cosmic Dust Analyzer. I worked with these fields for each impact:</p><dl class="fields"><div class="field"><dt>Orbital pass</dt><dd>Which of Cassini&#x27;s 294 orbits the impact happened on, 2004 to 2017.</dd></div><div class="field"><dt>Distance from Saturn</dt><dd>R_sat, in Saturn radii. Moons such as Enceladus, Tethys and Titan sit at known distances.</dd></div><div class="field"><dt>Height above the rings</dt><dd>Z_ring, how far above or below the ring plane the spacecraft was.</dd></div><div class="field"><dt>Composition</dt><dd>One of 12 chemical classes read from the impact&#x27;s mass spectrum, such as water ice, salts, silicates and organics.</dd></div><div class="field"><dt>Signal and confidence</dt><dd>Signal-to-noise ratio and classification confidence, used to size or filter each dot.</dd></div><div class="field"><dt>Mission phase</dt><dd>Prime mission, Equinox, Solstice and the Grand Finale, from the NASA/JPL mission timeline.</dd></div></dl><p class="stat-src">Source: Cassini CDA data, ESA Planetary Science Archive, instrument team led by Ralf Srama at the University of Stuttgart. Chemical classes follow Hillier et al. (2007) and Postberg et al. (2011).</p></div></section>
+<section class="cs-text wide-sec" id="s3"><h2 class="cs-label"><span>Key decisions</span></h2><div class="decs"><article class="dec"><div class="dec-txt"><p class="dec-n">01</p><h3 class="dec-t">One column, one orbit</h3><p class="dec-d">I laid the whole record out as 294 vertical strips. Time runs left to right, distance from Saturn runs up and down, and colour shows chemistry. Every dot is a real grain, so nothing is averaged away.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/cas-strip.jpg"><img class="" src="../assets/img/cas-strip.jpg" alt="One column, one orbit" width="1800" height="1686" loading="lazy" decoding="async"></a><figcaption>The strip view: all 294 orbits side by side.</figcaption></figure></article><article class="dec flip"><div class="dec-txt"><p class="dec-n">02</p><h3 class="dec-t">Two views of the same record</h3><p class="dec-d">The strips show when grains arrived. A second, top-down view shows where they were around Saturn. Switching between the two makes the Enceladus ring and the Grand Finale dives easy to find.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/cas-orbit.jpg"><img class="" src="../assets/img/cas-orbit.jpg" alt="Two views of the same record" width="1800" height="1280" loading="lazy" decoding="async"></a><figcaption>The orbital view: the same grains placed around Saturn.</figcaption></figure></article><article class="dec"><div class="dec-txt"><p class="dec-n">03</p><h3 class="dec-t">Teach the chart before handing over the tools</h3><p class="dec-d">A short scrolling story explains how to read the chart before readers get zoom, filters and hover details. By the time the tools appear, readers already know what height, colour and position mean.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/cas-read.jpg"><img class="" src="../assets/img/cas-read.jpg" alt="Teach the chart before handing over the tools" width="2000" height="1014" loading="lazy" decoding="async"></a><figcaption>The opening explains height, colour and time in one screen.</figcaption></figure></article></div></section>
+<section class="cs-text wide-sec" id="s4"><h2 class="cs-label"><span>How visitors move through it</span></h2><div class="split split-wide"><figure class="split-fig"><a class="zoom" href="../assets/img/sc-plan-dim.jpg"><img class="" src="../assets/img/sc-plan-dim.jpg" alt="The house plan: seven rooms across 16 × 11 m, numbered in the order a visitor moves through them." width="1993" height="1573" loading="lazy" decoding="async"></a><figcaption>The house plan: seven rooms across 16 × 11 m, numbered in the order a visitor moves through them.</figcaption></figure><div class="icon-grid stack"><div class="icon-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Rooms unlock in order</h3><p>Each room opens only after every key object in the one before it has been found, so the story keeps a clear order.</p></div><div class="icon-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg><h3>Some objects play a film</h3><p>Old photographs and interviews come to life when a visitor picks them up.</p></div><div class="icon-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M13 10.5V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M16 11a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 6 17.5L4.5 14a1.5 1.5 0 0 1 2.6-1.4L8 14"/></svg><h3>Others are read by hand</h3><p>Documents and letters open as pages the visitor holds and reads.</p></div></div></div></section>
+<section class="cs-text wide-sec" id="s5"><h2 class="cs-label"><span>Design details</span></h2><div class="gallery"><div class="gal-row"><figure class="gal-cell" style="flex-grow:2.0814"><a class="zoom" href="../assets/img/cas-d-zoom.jpg"><img class="" src="../assets/img/cas-d-zoom.jpg" alt="Zoom into the timeline." width="2200" height="1057" loading="lazy" decoding="async"></a><figcaption><strong>Zoom into the timeline.</strong> Zooming spreads the orbits apart. Toward the end, the Grand Finale dives drop below the dashed lines of the inner moons.</figcaption></figure></div><div class="gal-row"><figure class="gal-cell" style="flex-grow:1.6240"><a class="zoom" href="../assets/img/cas-d-saturn.jpg"><img class="" src="../assets/img/cas-d-saturn.jpg" alt="Saturn up close." width="1952" height="1202" loading="lazy" decoding="async"></a><figcaption><strong>Saturn up close.</strong> In the orbital view, grains gather around Saturn and its A to D rings, and each pass traces its own arc.</figcaption></figure></div><div class="gal-row"><figure class="gal-cell" style="flex-grow:6.6011"><a class="zoom" href="../assets/img/cas-d-pass.jpg"><img class="" src="../assets/img/cas-d-pass.jpg" alt="Every grain in a pass." width="2482" height="376" loading="lazy" decoding="async"></a><figcaption><strong>Every grain in a pass.</strong> Clicking an orbit opens a strip of every impact on it, with distance, chemical class and date.</figcaption></figure></div></div></section>
+<section class="cs-text" id="s6"><h2 class="cs-label"><span>Inside the tool</span></h2><div class="cs-body"><ul class="chips"><li>Zoom and pan</li><li>Strip and orbital views</li><li>Switch the y axis: orbit distance or ring height</li><li>Size dots by signal or confidence</li><li>Filter the 12 chemical classes</li><li>Hover any grain for its details</li><li>Moon orbits and mission phases marked</li><li>Overview strip for navigation</li></ul></div></section>
+<section class="cs-text" id="s7"><h2 class="cs-label"><span>Feedback</span></h2><div class="cs-body"><p>I presented the piece to planetary scientists in the course and refined it with their feedback.</p></div></section>
+  </div>
+  <nav class="next" aria-label="Next project">
+    <a href="nothing-is-too-far.html">
+      <span class="next-label">Next project</span>
+      <span class="next-title">Nothing Is Too Far</span>
+    </a>
+  </nav>
+</article>
+</main>
+<div class="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></div>
+<script src="../assets/js/case.js" defer></script>
+<footer class="site-foot">
+  <span>Los Angeles, CA</span>
+  <span class="foot-mid"><a href="mailto:lynn1881073@gmail.com">Email</a><a href="https://www.linkedin.com/in/lynnliu3086">LinkedIn</a></span>
+  <span>© 2026 Lynn Liu</span>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/intro.js" defer></script>
+</body>
+</html>

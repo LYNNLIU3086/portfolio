@@ -1,0 +1,819 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="en-only">
+.zh{display:none!important}
+.ctl .en,.check .en{font-size:12.5px!important;color:var(--ink)!important;margin-left:0!important}
+.hud .phase small{font-size:15px!important;text-transform:none!important;letter-spacing:.02em!important;color:inherit!important;margin-top:0!important}
+.stage.paper .hud .phase small{color:#111!important}
+summary .t em{font-size:13px!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;margin-left:0!important;font-weight:500!important}
+.seg label small{font-size:12px!important;letter-spacing:0!important;opacity:1!important}
+.phasebox .now small{font-size:14px!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important;margin-left:0!important}
+</style>
+<script>
+(function(){
+  var CJK=/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+/g;
+  function fix(n){
+    if(n.nodeType===3){ if(CJK.test(n.nodeValue)){ CJK.lastIndex=0; var v=n.nodeValue.replace(CJK,'').replace(/^\s*·\s*/,''); n.nodeValue=v.replace(/^\s+/,''); } CJK.lastIndex=0; return; }
+    if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){ for(var c=n.firstChild;c;c=c.nextSibling) fix(c); }
+  }
+  function run(){ fix(document.body); new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='characterData') fix(m.target); else m.addedNodes.forEach(fix); }); }).observe(document.body,{subtree:true,childList:true,characterData:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
+</head><body>
+<title>EstroSculpt Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one stage (the sculpture) + one instrument column of sliders, monochrome. */
+:root {
+  --bg: #f3f3f1;
+  --panel: #fbfbfa;
+  --ink: #111111;
+  --muted: #6b6b68;
+  --line: #d6d6d2;
+  --soft: #e9e9e6;
+  --stage: #1b1b1b;
+  --sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0b; --panel: #101010; --ink: #f0f0ee; --muted: #8d8d89; --line: #2a2a29; --soft: #1b1b1a; --stage: #161616;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0b; --panel: #101010; --ink: #f0f0ee; --muted: #8d8d89; --line: #2a2a29; --soft: #1b1b1a; --stage: #161616;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 13px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100%; min-height: 0; }
+.stage { position: relative; background: var(--stage); min-width: 0; min-height: 0; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; left: 16px; bottom: 14px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; pointer-events: none; color: #e9e9e6; }
+.hud .phase { font-family: var(--zh); font-size: 15px; letter-spacing: 0.02em; }
+.hud .phase small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a39f; margin-top: 2px; }
+.hud .stat { font-family: var(--mono); font-size: 11px; color: #a3a39f; text-align: right; font-variant-numeric: tabular-nums; }
+.hud .stat b { color: #e9e9e6; font-weight: 500; }
+.stage.paper .hud { color: #111; } .stage.paper .hud .phase small, .stage.paper .hud .stat { color: #6b6b68; } .stage.paper .hud .stat b { color: #111; } .stage.paper .busy { background: #111; }
+.busy { position: absolute; left: 0; top: 0; height: 2px; background: #e9e9e6; width: 0; transition: width .2s; }
+
+aside { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; min-height: 0; padding-block: 18px 28px; padding-inline: 20px; }
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.brand h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.brand span { font-family: var(--zh); font-size: 12px; color: var(--muted); }
+.row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+details { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 10px; }
+summary::-webkit-details-marker { display: none; }
+summary .t { font-family: var(--zh); font-size: 13px; font-weight: 500; }
+summary .t em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+summary .chev { font-family: var(--mono); color: var(--muted); }
+details[open] summary .chev { transform: rotate(90deg); }
+.sec { display: grid; gap: 12px; padding-bottom: 16px; }
+.note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+.ctl { display: grid; gap: 5px; }
+.ctl .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ctl .zh { font-family: var(--zh); font-size: 12.5px; }
+.ctl .en { font-size: 10.5px; color: var(--muted); margin-left: 5px; }
+.ctl output { font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; margin: 0; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -5px; background: var(--ink); border: 0; border-radius: 0; }
+input[type=range]::-moz-range-thumb { width: 11px; height: 11px; background: var(--ink); border: 0; border-radius: 0; }
+input[type=range]:focus-visible { outline: 1px dashed var(--ink); outline-offset: 3px; }
+.mid { position: relative; }
+.mid::after { content: ""; position: absolute; left: 50%; top: 29px; width: 1px; height: 7px; background: var(--muted); pointer-events: none; }
+
+button, .seg label { font: inherit; font-size: 12px; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 0; padding: 7px 8px; cursor: pointer; line-height: 1.2; }
+button:hover, .seg label:hover { background: var(--soft); }
+button:focus-visible, .seg input:focus-visible + label { outline: 1px dashed var(--ink); outline-offset: 2px; }
+button.solid { background: var(--ink); color: var(--panel); }
+button.solid:hover { opacity: .85; background: var(--ink); }
+button .zh { font-family: var(--zh); }
+button[disabled] { opacity: .4; cursor: default; }
+.seg { display: grid; gap: 0; }
+.seg.c5 { grid-template-columns: repeat(5, 1fr); }
+.seg.c3 { grid-template-columns: repeat(3, 1fr); }
+.seg.c2 { grid-template-columns: repeat(2, 1fr); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { text-align: center; margin-left: -1px; padding: 6px 2px; font-family: var(--zh); }
+.seg label:first-of-type { margin-left: 0; }
+.seg input:checked + label { background: var(--ink); color: var(--panel); }
+.seg label small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: 0.04em; opacity: .75; }
+.phasebox { border: 1px solid var(--ink); padding: 10px; display: grid; gap: 10px; }
+.phasebox .now { font-family: var(--zh); font-size: 14px; }
+.phasebox .now small { font-family: var(--sans); font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-left: 6px; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { accent-color: var(--ink); width: 13px; height: 13px; margin: 0; }
+.check .zh { font-family: var(--zh); }
+.check .en { font-size: 10.5px; color: var(--muted); }
+.toast { min-height: 16px; font-size: 11.5px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 58vh auto; height: auto; }
+  .stage { height: 58vh; }
+  aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .busy { transition: none; } }
+</style>
+
+<div class="app">
+  <div class="stage" id="stage">
+    <div class="busy" id="busy"></div>
+    <div class="hud">
+      <div class="phase" id="hudPhase">物质化<small>Materialization</small></div>
+      <div class="stat" id="hudStat">—</div>
+    </div>
+  </div>
+
+  <aside id="panel">
+    <div class="brand"><h1>EstroSculpt</h1><span>激素演化 · Hormone Evolution</span></div>
+    <div class="row-btns">
+      <button id="btnRebuild" type="button"><span class="zh">重建</span> Rebuild</button>
+      <button id="btnReseed" type="button"><span class="zh">新个体</span> New individual</button>
+    </div>
+    <div class="ctl" style="margin-top:14px">
+      <div class="lab"><span><span class="zh">视觉风格</span><span class="en">Style</span></span></div>
+      <div class="seg c2" id="styleSeg">
+        <input type="radio" name="style" id="sty-solid" value="SOLID"><label for="sty-solid">实体<small>Solid</small></label>
+        <input type="radio" name="style" id="sty-line" value="LINE"><label for="sty-line">线形<small>Line</small></label>
+      </div>
+    </div>
+    <div class="sec" id="line-ctl" style="padding:12px 0 0" hidden></div>
+    <div class="ctl" style="margin-top:12px" id="ctl-seed"></div>
+
+    <details open>
+      <summary><span class="t">影响因素<em>Influencing factors</em></span><span class="chev">›</span></summary>
+      <div class="sec" id="sec-factors">
+        <p class="note">From EstroSculpt: estrogen production is shaped by the body’s ability to adapt, environmental disturbance and food. 0.5 is neutral.</p>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="t">演化<em>Evolution</em></span><span class="chev">›</span></summary>
+      <div class="sec" id="sec-evo">
+        <div class="phasebox">
+          <div class="now" id="phaseNow">物质化<small>Materialization</small></div>
+          <div id="ctl-evolution"></div>
+          <div class="seg c5" id="phaseBtns"></div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="t">形态与质感<em>Form &amp; surface</em></span><span class="chev">›</span></summary>
+      <div class="sec" id="sec-form"></div>
+    </details>
+
+    <details>
+      <summary><span class="t">基础参数<em>Base parameters</em></span><span class="chev">›</span></summary>
+      <div class="sec" id="sec-base">
+        <p class="note">Most of these are reshaped by Evolution, as in Blender.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="t">渲染设置<em>Render settings</em></span><span class="chev">›</span></summary>
+      <div class="sec" id="sec-render"></div>
+    </details>
+  </aside>
+</div>
+
+<script src="core.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const C = window.EstroSculptCore;
+const $ = (id) => document.getElementById(id);
+
+// ------------------------------------------------------------------ parameters
+const STORE_KEY = 'estrosculpt-web-params-v2-portfolio';
+const RENDER_DEFAULTS = { voxel: 0.055, render_voxel: 0.04, dof: true, backdrop: 'DARK', show_links: true, autorotate: false, autorefine: true, style: 'SOLID', line_density: 1.0, line_width: 0.7, ink_invert: false };
+let P = Object.assign({}, C.DEFAULTS, RENDER_DEFAULTS);
+try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (s) Object.assign(P, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(P)); } catch (e) {} };
+
+// slider spec: key, zh, en, min, max, step, section, [mid tick], [geometry=false]
+const SLIDERS = [
+  ['f_body', '身体调节', 'Body regulation', 0, 1, 0.01, 'sec-factors', true],
+  ['f_env', '环境干扰', 'Environmental disturbance', 0, 1, 0.01, 'sec-factors', true],
+  ['f_diet', '食物', 'Diet', 0, 1, 0.01, 'sec-factors', true],
+  ['evolution', '演化进程', 'Evolution', 0, 1, 0.01, 'ctl-evolution'],
+  ['sex', '性别倾向', 'Sex tendency', -1, 1, 0.01, 'sec-evo', true],
+  ['expansion', '黑体扩张', 'Black expansion', 0, 1, 0.01, 'sec-evo'],
+  ['collapse', '崩塌', 'Collapse', 0, 1, 0.01, 'sec-evo'],
+  ['mutation', '变异', 'Mutation', 0, 1, 0.01, 'sec-evo'],
+  ['blend', '阴阳交融', 'Yin-yang blend', 0, 1, 0.01, 'sec-form'],
+  ['warp', '形态扭曲', 'Form warp', 0, 4, 0.01, 'sec-form'],
+  ['texture_scale', '微观尺度', 'Micro scale', 0.2, 4, 0.01, 'sec-form'],
+  ['roughness_amt', '表面粗糙', 'Surface roughness', 0, 4, 0.01, 'sec-form'],
+  ['smoothing', '平滑', 'Smoothing', 0, 40, 1, 'sec-form'],
+  ['count', '单元数', 'Units', 5, 800, 1, 'sec-base'],
+  ['spread', '分布范围', 'Spread', 0.3, 12, 0.01, 'sec-base'],
+  ['cluster_count', '聚集团数', 'Clusters', 1, 12, 1, 'sec-base'],
+  ['growth_noise', '生长噪声', 'Growth noise', 0, 2, 0.01, 'sec-base'],
+  ['node_size', '单元大小', 'Unit size', 0.03, 1.5, 0.01, 'sec-base'],
+  ['link_distance', '连接距离', 'Bond distance', 0, 5, 0.01, 'sec-base'],
+  ['max_links', '每单元连接', 'Bonds per unit', 0, 8, 1, 'sec-base'],
+  ['link_thickness', '连接粗细', 'Bond thickness', 0, 0.3, 0.001, 'sec-base'],
+  ['link_curl', '连接弯曲', 'Bond curl', 0, 1, 0.01, 'sec-base'],
+  ['line_density', '线密度', 'Line density', 0.3, 3, 0.01, 'line-ctl'],
+  ['line_width', '线宽', 'Line width', 0.4, 3, 0.01, 'line-ctl'],
+  ['voxel', '视图精度', 'Viewport detail (voxel)', 0.03, 0.2, 0.001, 'sec-render'],
+  ['render_voxel', '出图精度', 'Render detail (voxel)', 0.015, 0.1, 0.001, 'sec-render'],
+];
+const NO_REBUILD = new Set([]);
+const inputs = {};
+const fmt = (k, v) => {
+  const s = SLIDERS.find(x => x[0] === k); const step = s ? s[5] : 0.01;
+  return step >= 1 ? String(Math.round(v)) : (step < 0.01 ? v.toFixed(3) : v.toFixed(2));
+};
+function makeSlider([key, zh, en, min, max, step, host, mid]) {
+  const wrap = document.createElement('div');
+  wrap.className = 'ctl' + (mid ? ' mid' : '');
+  wrap.innerHTML = `<div class="lab"><label for="r-${key}"><span class="zh">${zh}</span><span class="en">${en}</span></label><output id="o-${key}"></output></div><input type="range" id="r-${key}" min="${min}" max="${max}" step="${step}">`;
+  const host_el = $(host);
+  if (host === 'ctl-evolution') host_el.replaceWith(wrap); else host_el.appendChild(wrap);
+  const inp = wrap.querySelector('input'), out = wrap.querySelector('output');
+  inp.value = P[key]; out.textContent = fmt(key, +P[key]);
+  inp.addEventListener('input', () => { P[key] = step >= 1 ? Math.round(+inp.value) : +inp.value; out.textContent = fmt(key, P[key]); if (host === 'line-ctl') { save(); applyStyle(); } else onChange(key); });
+  inputs[key] = { inp, out };
+}
+function setParam(key, v) { P[key] = v; if (inputs[key]) { inputs[key].inp.value = v; inputs[key].out.textContent = fmt(key, +v); } }
+
+// seed (number field rendered as a slider-like row)
+$('ctl-seed').innerHTML = `<div class="lab"><label for="seed"><span class="zh">个体</span><span class="en">Seed</span></label><output id="o-seed" style="font-family:var(--mono)"></output></div><input type="range" id="seed" min="0" max="99999" step="1">`;
+$('seed').value = P.seed; $('o-seed').textContent = P.seed;
+$('seed').addEventListener('input', () => { P.seed = +$('seed').value; $('o-seed').textContent = P.seed; onChange('seed'); });
+
+// factors
+SLIDERS.filter(s => s[6] === 'sec-factors').forEach(makeSlider);
+const neutral = document.createElement('button');
+neutral.type = 'button'; neutral.innerHTML = '<span class="zh">归中</span> Reset to neutral (0.5)';
+neutral.addEventListener('click', () => { ['f_body', 'f_env', 'f_diet'].forEach(k => setParam(k, 0.5)); onChange('f_body'); });
+$('sec-factors').appendChild(neutral);
+
+// evolution
+makeSlider(SLIDERS.find(s => s[0] === 'evolution'));
+[[0.08, '1'], [0.3, '2'], [0.52, '3'], [0.74, '4'], [1.0, '5']].forEach(([v, label]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.style.marginLeft = '-1px';
+  b.addEventListener('click', () => { setParam('evolution', v); onChange('evolution'); });
+  $('phaseBtns').appendChild(b);
+});
+makeSlider(SLIDERS.find(s => s[0] === 'sex'));
+const sexRow = document.createElement('div'); sexRow.className = 'seg c3';
+[[-1, '雌', 'Female'], [0, '混合', 'Mixed'], [1, '雄', 'Male']].forEach(([v, zh, en]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span class="zh">${zh}</span> ${en}`; b.style.marginLeft = '-1px';
+  b.addEventListener('click', () => { setParam('sex', v); onChange('sex'); });
+  sexRow.appendChild(b);
+});
+$('sec-evo').appendChild(sexRow);
+const structWrap = document.createElement('div'); structWrap.className = 'ctl';
+structWrap.innerHTML = '<div class="lab"><span><span class="zh">结构</span><span class="en">Structure</span></span></div>';
+const seg = document.createElement('div'); seg.className = 'seg c5'; seg.setAttribute('role', 'radiogroup');
+[['PORE', '孔隙', 'Pore'], ['LAMELLAR', '层状', 'Lamellar'], ['RETICULAR', '网状', 'Reticular'], ['COTTON', '棉絮', 'Cotton'], ['SHARD', '碎片', 'Shard']].forEach(([v, zh, en]) => {
+  const id = 'st-' + v;
+  seg.insertAdjacentHTML('beforeend', `<input type="radio" name="structure" id="${id}" value="${v}" ${P.structure === v ? 'checked' : ''}><label for="${id}">${zh}<small>${en}</small></label>`);
+});
+seg.addEventListener('change', (ev) => { P.structure = ev.target.value; onChange('structure'); });
+structWrap.appendChild(seg); $('sec-evo').appendChild(structWrap);
+SLIDERS.filter(s => s[6] === 'sec-evo' && !['sex'].includes(s[0])).forEach(makeSlider);
+SLIDERS.filter(s => s[6] === 'sec-form' || s[6] === 'sec-base').forEach(makeSlider);
+
+// render settings
+SLIDERS.filter(s => s[6] === 'sec-render').forEach(makeSlider);
+// line style controls
+SLIDERS.filter(s => s[6] === 'line-ctl').forEach(makeSlider);
+{
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = `<input type="checkbox" id="c-ink_invert" ${P.ink_invert ? 'checked' : ''}><span class="zh">反相</span><span class="en">White lines on black</span>`;
+  l.querySelector('input').addEventListener('change', (ev) => { P.ink_invert = ev.target.checked; save(); applyStyle(); });
+  $('line-ctl').appendChild(l);
+}
+document.getElementById(P.style === 'LINE' ? 'sty-line' : 'sty-solid').checked = true;
+$('styleSeg').addEventListener('change', (ev) => { P.style = ev.target.value; save(); applyStyle(); });
+function check(key, zh, en) {
+  const l = document.createElement('label'); l.className = 'check';
+  l.innerHTML = `<input type="checkbox" id="c-${key}" ${P[key] ? 'checked' : ''}><span class="zh">${zh}</span><span class="en">${en}</span>`;
+  l.querySelector('input').addEventListener('change', (ev) => { P[key] = ev.target.checked; save(); applyView(); if (key === 'show_links') updateLinksVisibility(); requestRender(); });
+  $('sec-render').appendChild(l);
+}
+check('dof', '景深', 'Depth of field');
+check('show_links', '分子键', 'Show bonds (early phases)');
+check('autorotate', '自动旋转', 'Auto-rotate');
+check('autorefine', '静止后自动精细', 'Refine to render detail when idle');
+const bd = document.createElement('div'); bd.className = 'seg c2';
+bd.innerHTML = `<input type="radio" name="bd" id="bd-d" value="DARK" ${P.backdrop === 'DARK' ? 'checked' : ''}><label for="bd-d">深灰<small>Dark studio</small></label><input type="radio" name="bd" id="bd-l" value="LIGHT" ${P.backdrop === 'LIGHT' ? 'checked' : ''}><label for="bd-l">白<small>Light studio</small></label>`;
+bd.addEventListener('change', (ev) => { P.backdrop = ev.target.value; save(); if (P.style === 'LINE') { P.style = 'SOLID'; $('sty-solid').checked = true; applyStyle(); } applyStudio(); requestRender(); });
+$('sec-render').appendChild(bd);
+const actions = document.createElement('div'); actions.className = 'row-btns'; actions.style.marginTop = '0';
+actions.innerHTML = `<button type="button" id="btnHQ" class="solid"><span class="zh">出图</span> Render HQ</button><button type="button" id="btnPlay"><span class="zh">演化动画</span> Play evolution</button><button type="button" id="btnPNG"><span class="zh">保存图像</span> Save PNG</button><button type="button" id="btnMesh"><span class="zh">导出网格</span> Export mesh</button>`;
+$('sec-render').appendChild(actions);
+const toast = document.createElement('div'); toast.className = 'toast'; toast.id = 'toast'; $('sec-render').appendChild(toast);
+const camBtn = document.createElement('button'); camBtn.type = 'button'; camBtn.innerHTML = '<span class="zh">相机复位</span> Reset camera';
+camBtn.addEventListener('click', () => { placeCamera(); updateFocus(); requestRender(); });
+$('sec-render').appendChild(camBtn);
+const resetAll = document.createElement('button'); resetAll.type = 'button'; resetAll.innerHTML = '<span class="zh">恢复 Blender 设置</span> Reset to Lynn’s Blender values';
+resetAll.addEventListener('click', () => { Object.keys(C.DEFAULTS).forEach(k => { if (k !== 'structure') setParam(k, C.DEFAULTS[k]); }); P.structure = C.DEFAULTS.structure; document.getElementById('st-' + P.structure).checked = true; $('seed').value = P.seed; $('o-seed').textContent = P.seed; onChange('all'); });
+$('sec-render').appendChild(resetAll);
+const say = (t) => { $('toast').textContent = t; };
+
+// ------------------------------------------------------------------ three.js
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.4;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 200);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotateSpeed = 0.6;
+
+// Blender (x, y, z) Z-up  ->  three (x, z, -y) Y-up
+const B = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+// cloudy dark-grey backdrop (Blender world: noise between 0.012 and 0.075 grey)
+function cloudyTexture(lo, hi) {
+  const w = 512, h = 288, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d'), img = g.createImageData(w, h);
+  const rnd = (i, j) => { let s = Math.imul(i, 374761393) + Math.imul(j, 668265263); s = Math.imul(s ^ (s >>> 13), 1274126177); return ((s ^ (s >>> 16)) >>> 0) / 4294967296; };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    return (rnd(i, j) * (1 - u) + rnd(i + 1, j) * u) * (1 - v) + (rnd(i, j + 1) * (1 - u) + rnd(i + 1, j + 1) * u) * v; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let n = 0, a = 0.5, f = 1 / 90;
+    for (let o = 0; o < 5; o++) { n += a * vn(x * f, y * f); a *= 0.5; f *= 2; }
+    const c = lo + (hi - lo) * Math.min(1, Math.max(0, (n - 0.2) / 0.6));
+    const q = (y * w + x) * 4; img.data[q] = img.data[q + 1] = img.data[q + 2] = c; img.data[q + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const BG_DARK = cloudyTexture(30, 76);   // lifted so the stronger contrast doesn't crush it to black
+const BG_LIGHT = new THREE.Color(0xf2f2f0);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.25);
+const key = new THREE.DirectionalLight(0xffffff, 3.2);
+const rim = new THREE.DirectionalLight(0xffffff, 2.6);
+const fill = new THREE.DirectionalLight(0xffffff, 0.7);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
+scene.add(hemi, key, rim, fill, key.target);
+
+function applyStudio() {
+  const r = P.spread;
+  key.position.copy(B(-1.6 * r, -2.0 * r, 1.8 * r));
+  rim.position.copy(B(1.8 * r, 2.4 * r, 1.2 * r));
+  fill.position.copy(B(2.5 * r, -2.5 * r, 0));
+  const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2.2; sc.right = sc.top = r * 2.2; sc.near = 0.1; sc.far = r * 10; sc.updateProjectionMatrix();
+  if (isLine()) { /* background set by applyStyle */ }
+  else if (P.backdrop === 'DARK') {
+    scene.background = BG_DARK; hemi.intensity = 0.25; key.intensity = 3.2; rim.intensity = 2.6; fill.intensity = 0.7; contrastPass.uniforms.amount.value = 1.2;
+  } else {
+    scene.background = BG_LIGHT; hemi.intensity = 0.9; key.intensity = 2.4; rim.intensity = 0.0; fill.intensity = 0.5; contrastPass.uniforms.amount.value = 1.0;
+  }
+}
+function placeCamera() {
+  // Blender camera direction; pulled back 1.45x so the whole body is in view on load
+  const d = P.spread * 1.9 * 1.45;
+  camera.position.copy(B(d * 0.75, -d * 0.75, d * 0.45));
+  controls.target.set(0, 0, 0); controls.update();
+}
+
+// post: DOF (Blender f/4, focus at 0.8 of the camera distance), AgX output, medium-high contrast
+const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const bokeh = new BokehPass(scene, camera, { focus: 3.0, aperture: 0.0008, maxblur: 0.004 });
+composer.addPass(bokeh);
+composer.addPass(new OutputPass());
+const contrastPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, amount: { value: 1.12 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float amount; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); c.rgb = clamp((c.rgb - 0.5) * amount + 0.5, 0.0, 1.0); gl_FragColor = c; }',
+});
+composer.addPass(contrastPass);
+
+let bodyRadius = 2.0;
+function updateFocus() { bokeh.uniforms.focus.value = Math.max(0.2, camera.position.distanceTo(controls.target) - bodyRadius * 0.35); }
+function applyView() {
+  bokeh.enabled = !!P.dof;
+  controls.autoRotate = !!P.autorotate;
+}
+
+const FULL_DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+let curDPR = FULL_DPR;
+function setDPR(d) { if (d === curDPR) return; curDPR = d; renderer.setPixelRatio(d); composer.setPixelRatio(d); const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); composer.setSize(w, h); }
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h); requestRender();
+  const aspect = w / Math.max(1, h);
+  // Blender 60 mm lens on a 36 mm sensor, fit to the longer side
+  const half = Math.atan(18 / 60);
+  camera.fov = THREE.MathUtils.radToDeg(aspect >= 1 ? 2 * Math.atan(Math.tan(half) / aspect) : 2 * half);
+  camera.aspect = aspect; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+
+// ------------------------------------------------------------------ material (port of EstroSculpt_Fused)
+const loader = new THREE.TextureLoader();
+const texOpts = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
+const texM = texOpts(loader.load('textures/estrosculpt_tex_mottled.jpg', () => requestRender()));
+const texP = texOpts(loader.load('textures/estrosculpt_tex_porous.jpg', () => requestRender()));
+
+const GLSL_NOISE = `
+vec3 mx_mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mx_mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mx_perm(vec4 x){return mx_mod289(((x*34.0)+1.0)*x);}
+vec4 mx_tis(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mx_mod289(i);
+  vec4 p=mx_perm(mx_perm(mx_perm(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=mx_tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3))); p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+float fbm01(vec3 p, int oct, float rough){
+  float s=0.0, a=1.0, m=0.0;
+  for(int i=0;i<8;i++){ if(i>=oct) break; s+=a*snoise(p); m+=a; a*=rough; p*=2.0; }
+  return 0.5+0.5*(s/m)*0.7;
+}
+vec3 hash33(vec3 p){ p=fract(p*vec3(0.1031,0.1030,0.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
+vec3 voronoiPos(vec3 x){
+  vec3 c=floor(x); float best=1e9; vec3 bp=vec3(0.0);
+  for(int k=-1;k<=1;k++) for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){
+    vec3 cell=c+vec3(float(i),float(j),float(k)); vec3 pt=cell+hash33(cell);
+    float d=dot(pt-x,pt-x); if(d<best){best=d; bp=pt;}
+  }
+  return bp;
+}
+float triplanar(sampler2D t, vec3 p, vec3 n){
+  vec3 w=pow(abs(n),vec3(4.0)); w/=(w.x+w.y+w.z+1e-5);
+  return texture2D(t,p.yz).r*w.x + texture2D(t,p.xz).r*w.y + texture2D(t,p.xy).r*w.z;
+}
+mat3 rotXYZ(vec3 r){
+  float cx=cos(r.x), sx=sin(r.x), cy=cos(r.y), sy=sin(r.y), cz=cos(r.z), sz=sin(r.z);
+  mat3 Rx=mat3(1.0,0.0,0.0, 0.0,cx,sx, 0.0,-sx,cx);
+  mat3 Ry=mat3(cy,0.0,-sy, 0.0,1.0,0.0, sy,0.0,cy);
+  mat3 Rz=mat3(cz,sz,0.0, -sz,cz,0.0, 0.0,0.0,1.0);
+  return Rz*Ry*Rx;
+}
+vec3 mxPerturb(vec3 surf_pos, vec3 surf_norm, float h, float strength){
+  vec3 sx=dFdx(surf_pos), sy=dFdy(surf_pos); vec3 R1=cross(sy,surf_norm), R2=cross(surf_norm,sx);
+  float det=dot(sx,R1); vec2 dh=vec2(dFdx(h),dFdy(h))*strength;
+  vec3 g=sign(det)*(dh.x*R1+dh.y*R2);
+  return normalize(abs(det)*surf_norm-g);
+}`;
+
+const material = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.0 });
+material.onBeforeCompile = (sh) => {
+  sh.uniforms.texM = { value: texM }; sh.uniforms.texP = { value: texP };
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\nattribute float darkness; attribute float cavity; varying float vDark; varying float vAO; varying vec3 vObj; varying vec3 vObjN;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDark = darkness; vAO = cavity; vObj = vec3(position.x, -position.z, position.y); vObjN = vec3(objectNormal.x, -objectNormal.z, objectNormal.y);');
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nuniform sampler2D texM; uniform sampler2D texP; varying float vDark; varying float vAO; varying vec3 vObj; varying vec3 vObjN; float mxF; float mxH;\n' + GLSL_NOISE)
+    .replace('#include <color_fragment>', `#include <color_fragment>
+    {
+      vec3 P = vObj; vec3 N = normalize(vObjN);
+      float mott = triplanar(texM, P*0.45, N); float mott_v = mott - 0.5;
+      float poro = triplanar(texP, P*0.8, N);
+      // spherulite: radial fibres around voronoi centres
+      vec3 sp = P*1.2; vec3 cp = voronoiPos(sp); vec3 loc = sp - cp;
+      float ang = atan(loc.y, loc.x), ang2 = atan(loc.z, loc.x), rad = length(loc);
+      float wob = fbm01(P*3.0, 5, 0.5);
+      float phase = ang*46.0 + wob*9.0 + ang2*11.0;
+      float line = pow(1.0 - abs(sin(phase)), 5.0);
+      float brk = fbm01(P*14.0, 4, 0.5);
+      line *= clamp((brk - 0.35)*4.0, 0.0, 1.0);
+      float fiber = line - 0.15;
+      float fadeF = 1.0 - clamp(rad*1.3, 0.0, 1.0);
+      // dendritic dark patches
+      vec3 st = rotXYZ(vec3(0.5, 0.3, 0.0)) * (P*vec3(1.0, 1.0, 5.0));
+      float streak = fbm01(st*3.0, 7, 0.8);
+      float feather = fbm01(P*28.0, 6, 0.85);
+      // stains and streaks only grow out of real black units: far from them the body stays white
+      float near = smoothstep(0.0, 0.55, vDark);
+      float t = vDark*1.3 - 0.3;
+      t += ((streak - 0.5)*1.1 + (feather - 0.5)*0.6 + mott_v*0.5 + fiber*fadeF*0.5) * mix(0.3, 1.0, near);
+      float f = clamp((t - 0.46)/0.10, 0.0, 1.0);
+      float grain = fbm01(P*400.0, 2, 0.5);
+      float tone = vAO*0.95;                     // brighter white body (was 0.62: read as grey)
+      tone -= fiber*fadeF*0.45;
+      tone += (poro - 0.5)*0.35;
+      tone += mott_v*0.4;
+      tone += (grain - 0.5)*0.12;
+      tone = clamp(tone, 0.0, 1.0);
+      tone = tone*tone*(3.0 - 2.0*tone)*0.35 + tone*0.65;   // gentle S-curve: whites up, mids crisper
+      float blk = 0.015 + fiber*fadeF*0.04;
+      diffuseColor.rgb = vec3(mix(tone, blk, f));
+      mxF = f;
+      float fine = fbm01(P*90.0, 4, 0.5);
+      mxH = fiber*fadeF*0.6 + poro*0.5 + fine*mix(0.15, 0.4, f);
+    }`)
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(0.55, 0.3, mxF);')
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal = mxPerturb(-vViewPosition, normal, mxH, 0.014);');
+};
+
+const linkMaterial = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.4 });
+
+// ---- line style: horizontal slices (the stacked planes of the 2D sketches), silhouette,
+//      and cross-hatching where the body is black. No light, no texture.
+const PAPER = new THREE.Color('#f4f4f1'), INK = new THREE.Color('#111111');
+const lineMaterial = new THREE.ShaderMaterial({
+  uniforms: { ink: { value: INK.clone() }, paper: { value: PAPER.clone() }, density: { value: 1 }, width: { value: 1 } },
+  vertexShader: `
+    attribute float darkness;
+    varying float vDark; varying vec3 vObj; varying vec3 vNv; varying vec3 vVpos;
+    void main(){
+      vDark = darkness; vObj = vec3(position.x, -position.z, position.y);
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vVpos = -mv.xyz; vNv = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform vec3 ink; uniform vec3 paper; uniform float density; uniform float width;
+    varying float vDark; varying vec3 vObj; varying vec3 vNv; varying vec3 vVpos;
+    float lineAA(float c, float w){ float fw = max(fwidth(c), 1e-5); float d = abs(fract(c - 0.5) - 0.5) / fw; return 1.0 - smoothstep(w * 0.5, w * 0.5 + 1.0, d); }
+    void main(){
+      float k = smoothstep(0.45, 0.65, vDark);
+      float base = 7.0 * density;
+      float a = lineAA(vObj.z * base, width);                                  // slices (the stacked planes)
+      a = max(a, k * lineAA(vObj.z * base * 4.0 + 0.5, width * 1.1));          // black body: the same slices, four times denser
+      float ndv = abs(dot(normalize(vNv), normalize(vVpos)));
+      a = max(a, 1.0 - smoothstep(0.08, 0.08 + 0.12 * width, ndv));                  // silhouette
+      gl_FragColor = vec4(mix(paper, ink, a), 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
+const lineLinkMaterial = new THREE.LineBasicMaterial({ color: 0x111111 });
+function buildLinkLines(b) {
+  if (!b.links.length) return null;
+  const pos = [];
+  for (const [a, m, c] of b.links) {
+    const pts = new THREE.QuadraticBezierCurve3(B(...a), B(...m), B(...c)).getPoints(10);
+    for (let i = 0; i < pts.length - 1; i++) pos.push(pts[i].x, pts[i].y, pts[i].z, pts[i + 1].x, pts[i + 1].y, pts[i + 1].z);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  return new THREE.LineSegments(g, lineLinkMaterial);
+}
+const isLine = () => P.style === 'LINE';
+function placeLinks(b) {
+  if (links) { links.geometry.dispose(); scene.remove(links); links = null; }
+  if (!b) return;
+  links = isLine() ? buildLinkLines(b) : buildLinkMesh(b);
+  if (links) { scene.add(links); updateLinksVisibility(); }
+}
+function applyStyle() {
+  const line = isLine();
+  const ink = P.ink_invert ? PAPER : INK, paper = P.ink_invert ? new THREE.Color('#0d0d0d') : PAPER;
+  lineMaterial.uniforms.ink.value.copy(ink); lineMaterial.uniforms.paper.value.copy(paper);
+  lineMaterial.uniforms.density.value = P.line_density; lineMaterial.uniforms.width.value = P.line_width;
+  lineLinkMaterial.color.copy(ink);
+  renderer.toneMapping = line ? THREE.NoToneMapping : THREE.AgXToneMapping;
+  material.needsUpdate = true; linkMaterial.needsUpdate = true;
+  if (surface) { surface.material = line ? lineMaterial : material; surface.castShadow = !line; }
+  placeLinks(lastBuild && lastBuild.b);
+  if (line) scene.background = paper; else applyStudio();
+  $('line-ctl').hidden = !line;
+  stage.classList.toggle('paper', line && !P.ink_invert);
+  $(line ? 'sty-line' : 'sty-solid').checked = true;
+  requestRender();
+}
+let surface = null, links = null;
+
+// ------------------------------------------------------------------ workers
+const NW = Math.max(2, Math.min(6, (navigator.hardwareConcurrency || 4) - 1));
+const workers = Array.from({ length: NW }, () => new Worker('field_worker.js'));
+let jobSeq = 0;
+function runJob(w, msg, transfer) {
+  return new Promise((res) => {
+    const id = ++jobSeq;
+    const h = (ev) => { if (ev.data.jobId === id) { w.removeEventListener('message', h); res(ev.data); } };
+    w.addEventListener('message', h);
+    w.postMessage(Object.assign({ jobId: id }, msg), transfer || []);
+  });
+}
+
+// ------------------------------------------------------------------ build pipeline
+let gen = 0, building = false, lastBuild = null, playing = false;
+function progress(f) { $('busy').style.width = (f * 100).toFixed(1) + '%'; if (f >= 1) setTimeout(() => { $('busy').style.width = '0'; }, 250); }
+
+async function buildForm(voxel, maxCells) {
+  const my = ++gen;
+  const t0 = performance.now();
+  const b = C.build(P);
+  const { pts, rad, dark, unit } = b.points;
+  if (!rad.length) return null;
+  // bounds: points +/- 0.6 * Mass (as in the node group)
+  let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < rad.length; i++) for (let a = 0; a < 3; a++) { mn[a] = Math.min(mn[a], pts[i * 3 + a]); mx[a] = Math.max(mx[a], pts[i * 3 + a]); }
+  const pad = 0.6 * b.cfg.mass + 0.15;
+  for (let a = 0; a < 3; a++) { mn[a] -= pad; mx[a] += pad; }
+  const longest = Math.max(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]);
+  const h = Math.max(voxel, longest / maxCells);
+  const nx = Math.ceil((mx[0] - mn[0]) / h) + 1, ny = Math.ceil((mx[1] - mn[1]) / h) + 1, nz = Math.ceil((mx[2] - mn[2]) / h) + 1;
+  const D = new Float32Array(nx * ny * nz);
+  const base = { pts, rad, dark, unit, cfg: b.cfg };
+  // split z into many slabs, hand them to workers as they free up
+  const slabs = []; const step = Math.max(2, Math.ceil(nz / (NW * 4)));
+  for (let z = 0; z < nz; z += step) slabs.push([z, Math.min(nz, z + step)]);
+  let done = 0;
+  await Promise.all(workers.map(async (w) => {
+    while (slabs.length) {
+      if (my !== gen) return;
+      const [z0, z1] = slabs.shift();
+      const r = await runJob(w, Object.assign({ type: 'density', nx, ny, z0, z1, ox: mn[0], oy: mn[1], oz: mn[2], h }, base));
+      D.set(r.data, z0 * nx * ny);
+      done += z1 - z0; progress(0.75 * done / nz);
+    }
+  }));
+  if (my !== gen) return null;
+  const m = await runJob(workers[0], { type: 'mesh', D, nx, ny, nz, ox: mn[0], oy: mn[1], oz: mn[2], h, smoothing: b.smoothing }, [D.buffer]);
+  if (my !== gen) return null;
+  const nv = m.tpos.length / 3;
+  if (!nv) return null;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(m.tpos, 3));
+  geo.setIndex(new THREE.BufferAttribute(m.idx, 1));
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+  const tn = geo.attributes.normal.array;
+  // per-vertex darkness + cavity, in the field (Blender coords)
+  const bpos = m.bpos, bnrm = new Float64Array(nv * 3);
+  for (let v = 0; v < nv; v++) { bnrm[v * 3] = tn[v * 3]; bnrm[v * 3 + 1] = -tn[v * 3 + 2]; bnrm[v * 3 + 2] = tn[v * 3 + 1]; }
+  const darkA = new Float32Array(nv), aoA = new Float32Array(nv);
+  const chunk = Math.ceil(nv / (NW * 3)); const parts = [];
+  for (let s = 0; s < nv; s += chunk) parts.push(s);
+  let vd = 0;
+  await Promise.all(workers.map(async (w) => {
+    while (parts.length) {
+      if (my !== gen) return;
+      const s = parts.shift(), e = Math.min(nv, s + chunk);
+      const r = await runJob(w, Object.assign({ type: 'verts', start: s, pos: bpos.slice(s * 3, e * 3), nrm: bnrm.slice(s * 3, e * 3) }, base));
+      darkA.set(r.dark, s); aoA.set(r.ao, s);
+      vd += e - s; progress(0.75 + 0.25 * vd / nv);
+    }
+  }));
+  if (my !== gen) return null;
+  geo.setAttribute('darkness', new THREE.BufferAttribute(darkA, 1));
+  geo.setAttribute('cavity', new THREE.BufferAttribute(aoA, 1));
+  return { geo, b, ms: performance.now() - t0, grid: [nx, ny, nz], tris: m.idx.length / 3 };
+}
+
+function buildLinkMesh(b) {
+  if (!b.links.length) return null;
+  const r = Math.max(0.002, b.e.link_thickness);
+  const geos = b.links.map(([a, m, c]) => new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(B(...a), B(...m), B(...c)), 8, r, 6, false));
+  const g = mergeGeometries(geos); geos.forEach(x => x.dispose());
+  const mesh = new THREE.Mesh(g, linkMaterial); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+function updateLinksVisibility() { if (links) links.visible = !!P.show_links; }
+
+function updateHud(res) {
+  const e = res ? res.b.e : C.resolve(P);
+  const ph = C.phaseName(P.evolution);
+  $('hudPhase').innerHTML = `${ph[1]}<small>${ph[2]}</small>`;
+  $('phaseNow').innerHTML = `${ph[1]}<small>${ph[2]}</small>`;
+  if (res) $('hudStat').innerHTML = `${['预览 preview', '视图 viewport', '精细 render'][res.level ?? 1]} · <b>${res.b.nodes.length}</b> units · <b>${(res.tris / 1000).toFixed(0)}k</b> tris · ${(res.ms / 1000).toFixed(1)} s`;
+}
+
+function install(res, level) {
+  if (surface) { surface.geometry.dispose(); scene.remove(surface); }
+  surface = new THREE.Mesh(res.geo, isLine() ? lineMaterial : material); surface.castShadow = !isLine(); surface.receiveShadow = true; scene.add(surface);
+  placeLinks(res.b);
+  bodyRadius = res.geo.boundingSphere ? res.geo.boundingSphere.radius : bodyRadius;
+  res.level = level; lastBuild = res; updateHud(res); updateFocus(); requestRender();
+}
+// levels: 0 quick preview, 1 viewport detail, 2 render detail
+const LEVELS = [
+  () => ({ vox: Math.max(P.voxel * 2.2, 0.09), cap: 90 }),
+  () => ({ vox: P.voxel, cap: 150 }),
+  () => ({ vox: P.render_voxel, cap: 200 }),
+];
+let chainId = 0, refineTimer = null;
+async function rebuild(opts = {}) {
+  const id = ++chainId; gen++;
+  clearTimeout(refineTimer);
+  const first = opts.hq ? 2 : (opts.from ?? 0);
+  const last = opts.hq ? 2 : (opts.to ?? 1);
+  for (let lv = first; lv <= last; lv++) {
+    while (building) { await new Promise(r => setTimeout(r, 30)); if (id !== chainId) return; }
+    if (id !== chainId) return;
+    building = true;
+    let res = null;
+    try { const L = LEVELS[lv](); res = await buildForm(L.vox, L.cap); }
+    finally { building = false; }
+    if (id !== chainId) return;
+    if (res) install(res, lv);
+  }
+  if (!opts.hq && last < 2 && P.autorefine && !playing) {
+    refineTimer = setTimeout(() => { if (id === chainId) rebuild({ from: 2, to: 2 }); }, 900);
+  }
+}
+
+let debounce = null;
+function onChange(key) {
+  save(); updateHud(null);
+  if (key === 'spread') applyStudio();
+  clearTimeout(debounce); clearTimeout(refineTimer); chainId++; gen++;
+  debounce = setTimeout(() => rebuild(), 120);
+}
+
+// buttons
+$('btnRebuild').addEventListener('click', () => rebuild());
+$('btnReseed').addEventListener('click', () => { P.seed = Math.floor(Math.random() * 100000); $('seed').value = P.seed; $('o-seed').textContent = P.seed; onChange('seed'); });
+$('btnHQ').addEventListener('click', async () => { say('Computing the render-detail surface…'); await rebuild({ hq: true }); say('Render detail ready. Save PNG to keep it.'); });
+$('btnPlay').addEventListener('click', async () => {
+  if (playing) { playing = false; return; }
+  playing = true; $('btnPlay').innerHTML = '<span class="zh">停止</span> Stop';
+  const keepVox = P.voxel; P.voxel = Math.max(keepVox, 0.1);
+  for (let v = 0; playing && v <= 1.0001; v += 0.025) { setParam('evolution', +v.toFixed(3)); updateHud(null); await rebuild({ from: 0, to: 0 }); }
+  P.voxel = keepVox; playing = false; $('btnPlay').innerHTML = '<span class="zh">演化动画</span> Play evolution'; rebuild();
+});
+let downloads = null;
+// inside claude.ai: the downloads capability; opened locally: an ordinary browser download
+const localSaver = { save: async ({ filename, data }) => { const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); return { status: 'saved' }; } };
+(async () => {
+  const inClaude = !!(window.claude && window.claude.use);
+  try { downloads = inClaude ? await window.claude.use('downloads') : localSaver; } catch (e) { downloads = null; }
+  if (!downloads) { $('btnPNG').disabled = true; $('btnMesh').disabled = true; $('btnPNG').title = $('btnMesh').title = 'Saving files is not available in this view'; }
+})();
+const stamp = () => `estrosculpt_s${P.seed}_e${Math.round(P.evolution * 100)}_${P.structure.toLowerCase()}`;
+$('btnPNG').addEventListener('click', async () => {
+  if (!downloads) return;
+  renderFrame();
+  const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
+  try { await downloads.save({ filename: stamp() + '.png', data: blob }); say('Image saved.'); } catch (e) { say(e && e.code === 'declined' ? 'Save cancelled.' : 'Could not save the image here.'); }
+});
+// OBJ inside a store-only zip (OBJ itself is not an allowed download type)
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function zipOne(name, u8) {
+  const nb = new TextEncoder().encode(name), crc = crc32(u8), sz = u8.length;
+  const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true); lh.setUint16(26, nb.length, true);
+  const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint32(16, crc, true); ch.setUint32(20, sz, true); ch.setUint32(24, sz, true); ch.setUint16(28, nb.length, true);
+  const off = 30 + nb.length + sz;
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, 1, true); end.setUint16(10, 1, true); end.setUint32(12, 46 + nb.length, true); end.setUint32(16, off, true);
+  return new Blob([lh, nb, u8, ch, nb, end], { type: 'application/zip' });
+}
+$('btnMesh').addEventListener('click', async () => {
+  if (!downloads || !surface) return;
+  const g = surface.geometry, p = g.attributes.position.array, d = g.attributes.darkness.array, ix = g.index.array;
+  const lines = ['# EstroSculpt — Z up, darkness stored as vertex colour (black = 1)', `# seed ${P.seed}, evolution ${P.evolution}, structure ${P.structure}`];
+  for (let v = 0; v < p.length / 3; v++) { const k = (1 - d[v]).toFixed(3); lines.push(`v ${p[v * 3].toFixed(5)} ${(-p[v * 3 + 2]).toFixed(5)} ${p[v * 3 + 1].toFixed(5)} ${k} ${k} ${k}`); }
+  for (let t = 0; t < ix.length; t += 3) lines.push(`f ${ix[t] + 1} ${ix[t + 1] + 1} ${ix[t + 2] + 1}`);
+  const u8 = new TextEncoder().encode(lines.join('\n'));
+  try { await downloads.save({ filename: stamp() + '_obj.zip', data: zipOne(stamp() + '.obj', u8) }); say('Mesh saved (OBJ in a zip).'); } catch (e) { say(e && e.code === 'declined' ? 'Save cancelled.' : 'Could not save the mesh here.'); }
+});
+
+// ------------------------------------------------------------------ go
+let dirty = true, moving = false, settleTimer = null;
+function renderFrame() { if (isLine()) renderer.render(scene, camera); else composer.render(); }
+function requestRender() { dirty = true; }
+controls.addEventListener('start', () => { moving = true; clearTimeout(settleTimer); setDPR(1); bokeh.enabled = false; });
+controls.addEventListener('change', () => { dirty = true; });
+controls.addEventListener('end', () => { clearTimeout(settleTimer); settleTimer = setTimeout(() => { moving = false; setDPR(FULL_DPR); applyView(); updateFocus(); dirty = true; }, 160); });
+applyStudio(); applyView(); placeCamera(); resize(); updateHud(null); applyStyle();
+renderer.setAnimationLoop(() => {
+  const changed = controls.update();
+  if (controls.autoRotate) dirty = true;
+  if (changed || dirty) { dirty = false; renderFrame(); }
+});
+rebuild();
+window.__estrosculpt = { P, rebuild, scene, applyStyle, get last() { return lastBuild; } };
+</script>
+
+</body></html>

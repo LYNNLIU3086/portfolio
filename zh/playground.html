@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验场｜Lynn Liu</title>
+<meta name="claude:search" content="Personal portfolio website for a creative technologist, with a filterable grid of project case studies, a playground page and an about page. Light grey minimal layout with large images.">
+<meta name="description" content="Lynn Liu 的实验影像、材料实验、网页和小册子。">
+<meta property="og:title" content="实验场｜Lynn Liu">
+<meta property="og:description" content="Lynn Liu 的实验影像、材料实验、网页和小册子。">
+<link rel="alternate" hreflang="en" href="../playground.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="home play">
+<header class="site-head">
+  <a class="wordmark" href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><span class="wm-text">Lynn Liu</span></a>
+  <nav aria-label="Main">
+    <a href="index.html">作品</a>
+    <a href="playground.html" aria-current="page">实验场</a>
+    <a href="about.html">关于</a>
+  </nav>
+  <div class="head-right">
+    <p class="head-contact"><a href="mailto:lynn1881073@gmail.com">邮箱<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">领英<span aria-hidden="true">↗</span></a></p>
+    <button type="button" class="lamp" aria-pressed="false" data-off="关灯" data-on="开灯" aria-label="关灯"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="lang" href="../playground.html" hreflang="en" title="English">EN</a>
+  </div>
+</header>
+<main>
+<section class="intro play-intro" aria-label="Introduction">
+  <div class="about-hero play-hero">
+    <h1 class="intro-line"><span class="hk" data-k="0" data-words="Body|Dance|Organs">实验影像</span>、<span class="hk" data-k="1" data-words="Hormones|Atmosphere &amp; color">材料与形态实验</span>、<span class="hk" data-k="2" data-words="Culture|City walks">一本小册子</span>、<span class="hk" data-k="3" data-words="Social media|City|Maps">一个网页作品</span>，还有一些<span class="hk" data-k="4" data-words="Space|Spatial interfaces">机器学习测试</span>。<span class="sub">它们来自被我抓住的灵感、我的兴趣爱好、读过的书，以及每次新事物出现时的尝试。</span></h1>
+    <figure class="kw-fig">
+      <svg id="kw-map" class="kw-map" role="img" aria-label="Curiosity at the center, branching into body, culture and space; body leads to hormones, organs and dance, culture to social media, space to spatial interfaces and city walks."></svg>
+      <figcaption>我总会绕回来的几件事。</figcaption>
+    </figure>
+  </div>
+</section>
+<script src="../assets/js/keywords.js" defer></script>
+<script src="../assets/js/linked.js" defer></script>
+<div class="work-bar">
+  <h2 class="work-h">实验场</h2>
+  <div class="filters" role="group" aria-label="Filter playground"><button type="button" data-filter="all" aria-pressed="true">全部<span class="n">11</span></button><button type="button" data-filter="motion" aria-pressed="false">叙事<span class="n">5</span></button><button type="button" data-filter="research" aria-pressed="false">研究<span class="n">4</span></button><button type="button" data-filter="web" aria-pressed="false">网页与小册子<span class="n">2</span></button></div>
+</div>
+<ul class="grid" id="grid">
+<li class="card" data-tags="web" data-ar="1.768" style="--r:0.620">
+  <a href="work/museum-feed.html">
+    <div class="card-media"><img class="" src="../assets/img/museum-feed-1.jpg" alt="Museum Feed" width="2000" height="1131" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Museum Feed</h2><p class="card-meta">网页</p><span class="card-year">2026</span></div>
+  </a>
+</li>
+<li class="card" data-tags="motion" data-ar="1.783" style="--r:0.620">
+  <a href="work/one-shared-table.html">
+    <div class="card-media"><img class="" src="../assets/img/one-shared-table.jpg" alt="One Shared Table" width="2000" height="1122" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">One Shared Table</h2><p class="card-meta">动态影像、交互网页</p><span class="card-year">2026</span></div>
+  </a>
+</li>
+<li class="card" data-tags="research" data-ar="1.672" style="--r:0.620">
+  <a href="work/from-feed-to-field.html">
+    <div class="card-media"><img class="" src="../assets/img/thumb-space.jpg" alt="From Feed to Field" width="1580" height="945" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">From Feed to Field</h2><p class="card-meta">AI 影像、空间界面</p><span class="card-year">2026</span></div>
+  </a>
+</li>
+<li class="card" data-tags="research" data-ar="1.855" style="--r:0.620">
+  <a href="work/beyond-the-skies.html">
+    <div class="card-media"><img class="" src="../assets/img/beyond-cover.jpg" alt="Beyond the Skies" width="1562" height="842" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Beyond the Skies</h2><p class="card-meta">档案、数据集、目标检测</p><span class="card-year">2023–2025</span></div>
+  </a>
+</li>
+<li class="card" data-tags="web" data-ar="1.500" style="--r:0.666">
+  <a href="work/decoding-the-everyday.html">
+    <div class="card-media"><img class="" src="../assets/img/project-zine-img1.jpg" alt="Decoding the Everyday" width="2000" height="1333" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Decoding the Everyday</h2><p class="card-meta">小册子、田野调查</p><span class="card-year">2026</span></div>
+  </a>
+</li>
+<li class="card" data-tags="motion" data-ar="1.778" style="--r:0.620"><div class="card-media"><img class="" src="../assets/img/motion-candles.jpg" alt="Candles" width="1280" height="720" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Candles</h2><p class="card-meta">动态</p><span class="card-year">2026</span></div></li>
+<li class="card" data-tags="motion" data-ar="1.778" style="--r:0.620">
+  <a href="work/the-brainy-gut.html">
+    <div class="card-media"><img class="" src="../assets/img/thumb6.jpg" alt="The Brainy Gut" width="825" height="464" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">The Brainy Gut</h2><p class="card-meta">交互装置、生物传感器</p><span class="card-year">2024–2025</span></div>
+  </a>
+</li>
+<li class="card" data-tags="research" data-ar="0.780" style="--r:1.250">
+  <a href="work/acupoint.html">
+    <div class="card-media"><img class="" src="../assets/img/project4-img3.jpg" alt="Acupoint" width="1074" height="1482" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Acupoint</h2><p class="card-meta">机器学习、可穿戴概念</p><span class="card-year">2023</span></div>
+  </a>
+</li>
+<li class="card" data-tags="motion" data-ar="2.200" style="--r:0.620">
+  <a href="work/ecuador.html">
+    <div class="card-media"><img class="" src="../assets/img/thumb7.jpg" alt="Ecuador" width="2000" height="836" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Ecuador</h2><p class="card-meta">动作捕捉、三维动画</p><span class="card-year">2023</span></div>
+  </a>
+</li>
+<li class="card" data-tags="research" data-ar="1.370" style="--r:0.730">
+  <a href="work/estrosculpt.html">
+    <div class="card-media"><img class="" src="../assets/img/thumb5.jpg" alt="EstroSculpt" width="1518" height="1108" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">EstroSculpt</h2><p class="card-meta">生成形态、数字雕塑</p><span class="card-year">2022–2023, 2026</span></div>
+  </a>
+</li>
+<li class="card" data-tags="motion" data-ar="1.547" style="--r:0.646">
+  <a href="work/body-temple.html">
+    <div class="card-media"><img class="" src="../assets/img/thumb9.jpg" alt="Body Temple" width="2000" height="1293" loading="lazy" decoding="async"></div>
+    <div class="card-cap"><h2 class="card-title">Body Temple</h2><p class="card-meta">实验影像</p><span class="card-year">2022</span></div>
+  </a>
+</li>
+</ul>
+</main>
+<footer class="site-foot">
+  <span>加州洛杉矶</span>
+  <span class="foot-mid"><a href="mailto:lynn1881073@gmail.com">邮箱</a><a href="https://www.linkedin.com/in/lynnliu3086">领英</a></span>
+  <span>© 2026 Lynn Liu</span>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/intro.js" defer></script>
+</body>
+</html>

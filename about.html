@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About, Lynn Liu</title>
+<meta name="claude:search" content="Personal portfolio website for a creative technologist, with a filterable grid of project case studies, a playground page and an about page. Light grey minimal layout with large images.">
+<meta name="description" content="Lynn Liu is a creative technologist working with data, space and AI.">
+<meta property="og:title" content="About, Lynn Liu">
+<meta property="og:description" content="Lynn Liu is a creative technologist working with data, space and AI.">
+<link rel="alternate" hreflang="zh-Hans" href="zh/about.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body class="about">
+<header class="site-head">
+  <a class="wordmark" href="index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><span class="wm-text">Lynn Liu</span></a>
+  <nav aria-label="Main">
+    <a href="index.html">Work</a>
+    <a href="playground.html">Playground</a>
+    <a href="about.html" aria-current="page">About</a>
+  </nav>
+  <div class="head-right">
+    <p class="head-contact"><a href="mailto:lynn1881073@gmail.com">Email<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a></p>
+    <button type="button" class="lamp" aria-pressed="false" data-off="Turn the lights off" data-on="Turn the lights on" aria-label="Turn the lights off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="lang" href="zh/about.html" hreflang="zh-Hans" title="中文">ZH</a>
+  </div>
+</header>
+<main>
+<section class="intro about-intro" aria-label="About">
+  <div class="about-hero">
+    <h1 class="intro-line">I keep widening <span class="hk" data-k="0" data-ll="55.68,12.57" data-cap="Copenhagen, the farthest north I&#x27;ve been">what I can see</span> and <span class="hk" data-k="1" data-ll="40.71,-74.0" data-cap="New York, across a continent">what I can do</span>, while staying <span class="hk" data-k="2" data-ll="36.07,120.38" data-cap="Qingdao, where I&#x27;m from">grounded</span> and doing the work <span class="hk" data-k="3" data-ll="34.15,-118.14" data-cap="Los Angeles, where I work now">with my own hands</span>. Steady steps go far. I want to throw myself into <span class="hk" data-k="4" data-ll="world" data-cap="Northern Hemisphere explorer, for now.">the world</span>.</h1>
+    <figure class="globe-fig">
+      <div id="globe" class="globe" role="img" aria-label="A small globe marking places I have been, including Copenhagen, Berlin, New York, Chicago, San Francisco, Los Angeles, Las Vegas, Hong Kong, Japan, the Philippines, Beijing, Qingdao and many cities across China."><div class="globe-tip" hidden></div></div>
+      <figcaption class="globe-cap" aria-live="polite">Northern Hemisphere explorer, for now.</figcaption>
+    </figure>
+  </div>
+  <dl class="about-row2">
+    <div><dt>Off the clock</dt><dd><p>I get genuinely excited about the world, and I'm always curious about what's around the next corner. I'm outgoing and show up to a lot of openings, talks and meetups. I also work part-time on media and business partnerships, which sharpens how I communicate and keeps me connected to the world outside the studio.</p><p>I jump at new things, follow new tech products and AI closely, and I'm an active Kickstarter backer.</p></dd></div>
+    <div id="resume" class="contact"><dt>Contact</dt><dd>
+      <ul class="c-list">
+        <li><span class="c-k">Based in</span><span class="c-v">Los Angeles, open to work worldwide</span></li>
+        <li><span class="c-k">Graduating</span><span class="c-v">May 2027</span></li>
+        <li><span class="c-k">Email</span><a class="c-v" href="mailto:lynn1881073@gmail.com">lynn1881073@gmail.com</a></li>
+        <li><span class="c-k">LinkedIn</span><a class="c-v" href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">lynnliu3086</a></li>
+        <li class="c-cv"><button type="button" class="cv-btn" aria-expanded="false" aria-controls="cv-form"><span class="c-k">Résumé</span><span class="c-v">Request <i aria-hidden="true">+</i></span></button>
+        <form id="cv-form" class="cv-form" name="resume-request" method="POST" data-netlify="true" netlify-honeypot="company-site" hidden>
+          <input type="hidden" name="form-name" value="resume-request">
+          <p class="cv-note">Leave your details and I'll send my résumé right away.</p>
+          <p class="cv-hp"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+          <label><span class="cv-l">Name</span><input name="name" required autocomplete="name"></label>
+          <label><span class="cv-l">Email</span><input type="email" name="email" required autocomplete="email"></label>
+          <label><span class="cv-l">Company or studio <em>(optional)</em></span><input name="company" autocomplete="organization"></label>
+          <label><span class="cv-l">Role you're hiring for <em>(optional)</em></span><input name="role"></label>
+          <button type="submit" class="cv-send">Send request</button>
+          <p class="cv-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="cv-done" hidden></p></li>
+      </ul>
+    </dd></div>
+  </dl>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/js/globe-data.js" defer></script>
+<script src="assets/js/globe.js" defer></script>
+<script src="assets/js/resume.js" defer></script>
+<script src="assets/js/linked.js" defer></script>
+<section class="strip-sec"><h2 class="work-h">Outside work</h2><p class="strip-intro">The things I do for fun and to keep exploring: photography, glassmaking and building things by hand.</p><div class="hobbies"><div class="hobby"><div class="hobby-text"><h3>Photography</h3><p>Macro shots of crystals and surfaces. Sometimes I run a small experiment first, then photograph what happens.</p></div><div class="hobby-imgs n4"><div class="hobby-img"><img class="" src="assets/img/macro-3.jpg" alt="Photography" width="1440" height="1582" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/macro-6.jpg" alt="Photography" width="1600" height="962" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/macro-5.jpg" alt="Photography" width="778" height="942" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/macro-4.jpg" alt="Photography" width="1440" height="960" loading="lazy" decoding="async"></div></div></div><div class="hobby"><div class="hobby-text"><h3>Glassmaking</h3><p>Hot glass, wire and color, and pieces made to be worn. Some were selected for a fashion week exhibition.</p></div><div class="hobby-imgs n5"><div class="hobby-img"><img class="" src="assets/img/glass-necklace.jpg" alt="Glassmaking" width="1184" height="828" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/glass-1.jpg" alt="Glassmaking" width="1440" height="810" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/tide-wear-1.jpg" alt="Glassmaking" width="1440" height="950" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/glass-3.jpg" alt="Glassmaking" width="1440" height="810" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/tide-wear-2.jpg" alt="Glassmaking" width="1440" height="960" loading="lazy" decoding="async"></div></div></div><div class="hobby"><div class="hobby-text"><h3>Handcraft</h3><p>Spatial models and small installations built by hand, plus the hands-on work of installing and taking down exhibitions</p></div><div class="hobby-imgs n6"><div class="hobby-img"><img class="" src="assets/img/install-2.jpg" alt="Handcraft" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/model-4.jpg" alt="Handcraft" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/model-1.jpg" alt="Handcraft" width="1200" height="1600" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/circuit-1.jpg" alt="Handcraft" width="950" height="1600" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/install-1.jpg" alt="Handcraft" width="1200" height="1600" loading="lazy" decoding="async"></div><div class="hobby-img"><img class="" src="assets/img/tree-1.jpg" alt="Handcraft" width="1440" height="717" loading="lazy" decoding="async"></div></div></div></div></section>
+</main>
+<footer class="site-foot">
+  <span>Los Angeles, CA</span>
+  <span class="foot-mid"><a href="mailto:lynn1881073@gmail.com">Email</a><a href="https://www.linkedin.com/in/lynnliu3086">LinkedIn</a></span>
+  <span>© 2026 Lynn Liu</span>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/intro.js" defer></script>
+</body>
+</html>

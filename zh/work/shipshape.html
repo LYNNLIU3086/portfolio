@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipshape, Lynn Liu</title>
+<meta name="claude:search" content="Personal portfolio website for a creative technologist, with a filterable grid of project case studies, a playground page and an about page. Light grey minimal layout with large images.">
+<meta name="description" content="一个面向出海美国的中国品牌的 AI 网站审核工具。它找出阻碍成交的问题，说明怎么改，并确认问题已经改好。">
+<meta property="og:title" content="Shipshape, Lynn Liu">
+<meta property="og:description" content="一个面向出海美国的中国品牌的 AI 网站审核工具。它找出阻碍成交的问题，说明怎么改，并确认问题已经改好。">
+<link rel="alternate" hreflang="en" href="../../work/shipshape.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script src="../../assets/js/theme.js"></script>
+</head>
+<body class="case">
+<header class="site-head">
+  <a class="wordmark" href="../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><span class="wm-text">Lynn Liu</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html" aria-current="page">作品</a>
+    <a href="../playground.html">实验场</a>
+    <a href="../about.html">关于</a>
+  </nav>
+  <div class="head-right">
+    <p class="head-contact"><a href="mailto:lynn1881073@gmail.com">邮箱<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">领英<span aria-hidden="true">↗</span></a></p>
+    <button type="button" class="lamp" aria-pressed="false" data-off="关灯" data-on="开灯" aria-label="关灯"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="lang" href="../../work/shipshape.html" hreflang="en" title="English">EN</a>
+  </div>
+</header>
+<main class="cs-page">
+<aside class="cs-side">
+  <a class="back" href="../index.html">作品</a>
+  <nav class="cs-toc" aria-label="章节"><ol><li><a href="#s1">问题</a></li><li><a href="#s2">关键决策</a></li><li><a href="#s3">怎么用</a></li><li><a href="#s4">我的角色</a></li><li><a href="#s5">上线</a></li><li><a href="#s7">反思</a></li></ol></nav>
+</aside>
+<article class="cs-main">
+  <header class="cs-head">
+    <div class="cs-head-top">
+      <div>
+        <p class="cs-eyebrow"><span>AI 产品、团队项目</span><span>2026</span><span class="status">已上线</span></p>
+        <h1 class="cs-title"><span class="org-logo" role="img" aria-label="Shipshape logo" style="-webkit-mask-image:url('../../assets/img/shipshape-mark.svg');mask-image:url('../../assets/img/shipshape-mark.svg');aspect-ratio:36 / 22;background-color:#2443e6"></span><a class="title-link" href="https://www.shipshape.site/" target="_blank" rel="noopener">Shipshape<span class="title-arrow" aria-hidden="true">↗</span></a></h1>
+        <p class="cs-sum">一个面向出海美国的中国品牌的 AI 网站审核工具。它找出阻碍成交的问题，说明怎么改，并确认问题已经改好。</p>
+      </div>
+      
+    </div>
+  </header>
+  
+  <dl class="cs-facts"><div><dt>角色</dt><dd>产品负责人：产品策略、品牌、AI 检测流程和开发</dd></div><div><dt>团队</dt><dd>Lynn Liu、Lanna Hu</dd></div><div><dt>工具</dt><dd>Figma、Claude Code、Claude API、Next.js、Supabase、Stripe</dd></div><div><dt>时间</dt><dd>2026 年 9 月至 12 月，已上线，正在做用户测试</dd></div></dl>
+  <div class="cs">
+<figure class="cs-fig wide"><video class="film" src="../../assets/video/shipshape-launch.mp4" poster="../../assets/video/shipshape-launch-poster.jpg" controls playsinline preload="metadata" aria-label="Shipshape video"></video><figcaption>发布视频</figcaption></figure><ul class="cs-links below"><li><a href="https://www.shipshape.site/" target="_blank" rel="noopener">访问 shipshape.site</a></li></ul>
+<section class="cs-text" id="s1"><h2 class="cs-label"><span>问题</span></h2><div class="cs-body"><p class="cs-lead">中国品牌用 AI 写独立站、用中文审核，再卖给美国消费者。页面在团队眼里没问题，却可能让订单流失。</p><div class="stats"><div class="stat"><p class="stat-n">&gt;98%</p><p class="stat-l">受访的中国亚马逊卖家用 AI 经营店铺。</p></div><div class="stat"><p class="stat-n">73%</p><p class="stat-l">因设计糟糕而离开网站的消费者转向竞品购买。</p></div><div class="stat"><p class="stat-n">44.3%</p><p class="stat-l">2026 年第一季度美国无障碍诉讼涉及 Shopify 店铺。</p></div></div><p class="stat-src">来源：亚马逊全球开店、Figma Research、EcomBack 2026 年第一季度报告</p></div></section>
+<section class="cs-text wide-sec" id="s2"><h2 class="cs-label"><span>关键决策</span></h2><div class="decs"><article class="dec"><div class="dec-txt"><p class="dec-n">01</p><h3 class="dec-t">不只指出问题，还要证明改好了</h3><p class="dec-d">现有的检测工具只报一次问题就结束。我们把复查做进产品：Shipshape 重新打开同样的页面，逐条标记已修复或未解决。复查也成了付费环节。</p></div><figure class="dec-fig"><a class="zoom" href="../../assets/img/ship-d-recheck.jpg"><img class="" src="../../assets/img/ship-d-recheck.jpg" alt="不只指出问题，还要证明改好了" width="1565" height="503" loading="lazy" decoding="async"></a><figcaption>带日期的复查：两项已确认修复，一项仍未解决。</figcaption></figure></article><article class="dec flip"><div class="dec-txt"><p class="dec-n">02</p><h3 class="dec-t">让 AI 拿出证据</h3><p class="dec-d">店主看不到证据就不会采取行动。每个问题都直接框在页面上，并标明来源：规则检测、实际观察，还是模型判断。提示词和评分标准是我在 Claude API 上写的。</p></div><figure class="dec-fig"><a class="zoom" href="../../assets/img/ship-d-evidence.jpg"><img class="" src="../../assets/img/ship-d-evidence.jpg" alt="让 AI 拿出证据" width="1286" height="934" loading="lazy" decoding="async"></a><figcaption>每个问题都标明来源：实际观察、规则检测或 AI 判断。</figcaption></figure></article><article class="dec"><div class="dec-txt"><p class="dec-n">03</p><h3 class="dec-t">把修复方案写给真正动手的人</h3><p class="dec-d">店主用中文看报告，改动常常由开发人员或 AI 建站工具完成。所以每个问题都附有中文或英文的修复提示词，可以直接粘贴或转发。</p></div><figure class="dec-fig"><a class="zoom" href="../../assets/img/ship-d-prompt-zh.jpg"><img class="" src="../../assets/img/ship-d-prompt-zh.jpg" alt="把修复方案写给真正动手的人" width="1565" height="648" loading="lazy" decoding="async"></a><figcaption>同一段修复提示词，用中文写给店主。</figcaption></figure></article></div></section>
+<section class="cs-text wide-sec" id="s3"><h2 class="cs-label"><span>怎么用</span></h2><div class="showcase"><p class="sc-lead">发现问题，修复问题，证明已经改好。示例来自报告样例中的虚构店铺 irova。</p><div class="sc-grid"><figure class="sc-cell sc-0"><figcaption><span>01</span>发现</figcaption><a class="zoom" href="../../assets/img/ship-s-find.jpg"><img class="" src="../../assets/img/ship-s-find.jpg" alt="发现" width="2228" height="806" loading="lazy" decoding="async"></a></figure><figure class="sc-cell sc-1"><figcaption><span>02</span>修复</figcaption><a class="zoom" href="../../assets/img/ship-s-fix.jpg"><img class="" src="../../assets/img/ship-s-fix.jpg" alt="修复" width="1565" height="676" loading="lazy" decoding="async"></a></figure><figure class="sc-cell sc-2"><figcaption><span>03</span>复查</figcaption><a class="zoom" href="../../assets/img/ship-s-recheck.jpg"><img class="" src="../../assets/img/ship-s-recheck.jpg" alt="复查" width="1565" height="325" loading="lazy" decoding="async"></a></figure></div></div></section>
+<section class="cs-text" id="s4"><h2 class="cs-label"><span>我的角色</span></h2><div class="cs-body"><ul class="chips"><li>产品策略</li><li>商业模式与定价</li><li>品牌与 logo</li><li>视觉设计</li><li>AI 检测流程</li><li>全栈开发</li><li>落地页与发布视频</li></ul></div></section>
+<section class="cs-text" id="s5"><h2 class="cs-label"><span>上线</span></h2><div class="cs-body"><p>Shipshape 于 2026 年 12 月上线。每个店铺都能免费预览最主要的问题，完整检查 19.99 美元一次，不用订阅。我们在中英文卖家社区发布了产品，现在正在做用户测试，准备下一轮迭代。</p></div></section>
+<figure class="cs-fig" style="--ar:1.5841"><div class="cs-row"><a class="zoom" href="../../assets/img/ship-live-hero.jpg" style="flex-grow:1.5841" aria-label="查看大图"><img class="" src="../../assets/img/ship-live-hero.jpg" alt="Shipshape" width="1375" height="868" loading="lazy" decoding="async"></a></div><figcaption>shipshape.site</figcaption></figure>
+<section class="cs-text" id="s7"><h2 class="cs-label"><span>反思</span></h2><blockquote class="cs-quote">让一个项目有意义的，依然是好的想法和值得探索的问题。我的审美越成熟，就越能掌控自己做出的东西和它最终的样子。</blockquote></section>
+<p class="cs-note">感谢 Lanna Hu，以及两位老师 Christine Sheller 和 Trevor Greenleaf。</p>
+  </div>
+  <nav class="next" aria-label="下一个项目">
+    <a href="cassini-cda.html">
+      <span class="next-label">下一个项目</span>
+      <span class="next-title">Cassini CDA</span>
+    </a>
+  </nav>
+</article>
+</main>
+<div class="lightbox" hidden><button type="button" class="lb-close" aria-label="关闭">×</button><img alt=""></div>
+<script src="../../assets/js/case.js" defer></script>
+<footer class="site-foot">
+  <span>加州洛杉矶</span>
+  <span class="foot-mid"><a href="mailto:lynn1881073@gmail.com">邮箱</a><a href="https://www.linkedin.com/in/lynnliu3086">领英</a></span>
+  <span>© 2026 Lynn Liu</span>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/intro.js" defer></script>
+</body>
+</html>

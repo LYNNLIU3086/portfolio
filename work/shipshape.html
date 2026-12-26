@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipshape, Lynn Liu</title>
+<meta name="claude:search" content="Personal portfolio website for a creative technologist, with a filterable grid of project case studies, a playground page and an about page. Light grey minimal layout with large images.">
+<meta name="description" content="An AI website audit for Chinese brands selling to U.S. shoppers. It finds what gets in the way of a sale, explains how to fix it, and checks that it is fixed.">
+<meta property="og:title" content="Shipshape, Lynn Liu">
+<meta property="og:description" content="An AI website audit for Chinese brands selling to U.S. shoppers. It finds what gets in the way of a sale, explains how to fix it, and checks that it is fixed.">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/work/shipshape.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body class="case">
+<header class="site-head">
+  <a class="wordmark" href="../index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><span class="wm-text">Lynn Liu</span></a>
+  <nav aria-label="Main">
+    <a href="../index.html" aria-current="page">Work</a>
+    <a href="../playground.html">Playground</a>
+    <a href="../about.html">About</a>
+  </nav>
+  <div class="head-right">
+    <p class="head-contact"><a href="mailto:lynn1881073@gmail.com">Email<span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/lynnliu3086" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a></p>
+    <button type="button" class="lamp" aria-pressed="false" data-off="Turn the lights off" data-on="Turn the lights on" aria-label="Turn the lights off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+    <a class="lang" href="../zh/work/shipshape.html" hreflang="zh-Hans" title="中文">ZH</a>
+  </div>
+</header>
+<main class="cs-page">
+<aside class="cs-side">
+  <a class="back" href="../index.html">Work</a>
+  <nav class="cs-toc" aria-label="Sections"><ol><li><a href="#s1">The problem</a></li><li><a href="#s2">Key decisions</a></li><li><a href="#s3">How it works</a></li><li><a href="#s4">My role</a></li><li><a href="#s5">Launch</a></li><li><a href="#s7">Reflection</a></li></ol></nav>
+</aside>
+<article class="cs-main">
+  <header class="cs-head">
+    <div class="cs-head-top">
+      <div>
+        <p class="cs-eyebrow"><span>AI product, team project</span><span>2026</span><span class="status">Launched</span></p>
+        <h1 class="cs-title"><span class="org-logo" role="img" aria-label="Shipshape logo" style="-webkit-mask-image:url('../assets/img/shipshape-mark.svg');mask-image:url('../assets/img/shipshape-mark.svg');aspect-ratio:36 / 22;background-color:#2443e6"></span><a class="title-link" href="https://www.shipshape.site/" target="_blank" rel="noopener">Shipshape<span class="title-arrow" aria-hidden="true">↗</span></a></h1>
+        <p class="cs-sum">An AI website audit for Chinese brands selling to U.S. shoppers. It finds what gets in the way of a sale, explains how to fix it, and checks that it is fixed.</p>
+      </div>
+      
+    </div>
+  </header>
+  
+  <dl class="cs-facts"><div><dt>Role</dt><dd>Product lead: strategy, brand, AI pipeline and build</dd></div><div><dt>Team</dt><dd>Lynn Liu and Lanna Hu</dd></div><div><dt>Tools</dt><dd>Figma, Claude Code, Claude API, Next.js, Supabase, Stripe</dd></div><div><dt>Timeline</dt><dd>Sep to Dec 2026. Live, now in user testing</dd></div></dl>
+  <div class="cs">
+<figure class="cs-fig wide"><video class="film" src="../assets/video/shipshape-launch.mp4" poster="../assets/video/shipshape-launch-poster.jpg" controls playsinline preload="metadata" aria-label="Shipshape video"></video><figcaption>Launch video</figcaption></figure><ul class="cs-links below"><li><a href="https://www.shipshape.site/" target="_blank" rel="noopener">Visit shipshape.site</a></li></ul>
+<section class="cs-text" id="s1"><h2 class="cs-label"><span>The problem</span></h2><div class="cs-body"><p class="cs-lead">Chinese brands sell to U.S. shoppers through stores that are written with AI and reviewed in Chinese. A page can look fine to the team and still lose the sale.</p><div class="stats"><div class="stat"><p class="stat-n">&gt;98%</p><p class="stat-l">of Chinese sellers surveyed by Amazon use AI to run their stores.</p></div><div class="stat"><p class="stat-n">73%</p><p class="stat-l">of shoppers who leave a site over poor design buy from a competitor.</p></div><div class="stat"><p class="stat-n">44.3%</p><p class="stat-l">of U.S. accessibility lawsuits in Q1 2026 involved Shopify stores.</p></div></div><p class="stat-src">Sources: Amazon Global Selling, Figma Research, EcomBack Q1 2026</p></div></section>
+<section class="cs-text wide-sec" id="s2"><h2 class="cs-label"><span>Key decisions</span></h2><div class="decs"><article class="dec"><div class="dec-txt"><p class="dec-n">01</p><h3 class="dec-t">Prove the fix, not just the problem</h3><p class="dec-d">Existing audit tools flag issues once and stop. We made the recheck part of the product: Shipshape opens the same pages again and marks each fix verified or still open. It became the paid step too.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/ship-d-recheck.jpg"><img class="" src="../assets/img/ship-d-recheck.jpg" alt="Prove the fix, not just the problem" width="1565" height="503" loading="lazy" decoding="async"></a><figcaption>A dated recheck: two fixes verified, one claim still open.</figcaption></figure></article><article class="dec flip"><div class="dec-txt"><p class="dec-n">02</p><h3 class="dec-t">Make the AI show its evidence</h3><p class="dec-d">Store owners will not act on a finding they cannot see. Every issue is boxed on the page and labeled by how it was found: rule-based, observed, or judged by the model. I wrote the prompts and the scoring rubric on the Claude API.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/ship-d-evidence.jpg"><img class="" src="../assets/img/ship-d-evidence.jpg" alt="Make the AI show its evidence" width="1286" height="934" loading="lazy" decoding="async"></a><figcaption>Each finding is labeled observed, rule-based or AI-assessed.</figcaption></figure></article><article class="dec"><div class="dec-txt"><p class="dec-n">03</p><h3 class="dec-t">Write the fix for the person who makes it</h3><p class="dec-d">Owners read in Chinese, and changes are often made by a developer or an AI site builder. So each issue comes with a fix prompt in Chinese or English, ready to paste or forward.</p></div><figure class="dec-fig"><a class="zoom" href="../assets/img/ship-d-prompt-zh.jpg"><img class="" src="../assets/img/ship-d-prompt-zh.jpg" alt="Write the fix for the person who makes it" width="1565" height="648" loading="lazy" decoding="async"></a><figcaption>The same fix prompt, written in Chinese for the store owner.</figcaption></figure></article></div></section>
+<section class="cs-text wide-sec" id="s3"><h2 class="cs-label"><span>How it works</span></h2><div class="showcase"><p class="sc-lead">Find it, fix it, prove it worked. Shown on irova, a made-up store from our sample report.</p><div class="sc-grid"><figure class="sc-cell sc-0"><figcaption><span>01</span>Find</figcaption><a class="zoom" href="../assets/img/ship-s-find.jpg"><img class="" src="../assets/img/ship-s-find.jpg" alt="Find" width="2228" height="806" loading="lazy" decoding="async"></a></figure><figure class="sc-cell sc-1"><figcaption><span>02</span>Fix</figcaption><a class="zoom" href="../assets/img/ship-s-fix.jpg"><img class="" src="../assets/img/ship-s-fix.jpg" alt="Fix" width="1565" height="676" loading="lazy" decoding="async"></a></figure><figure class="sc-cell sc-2"><figcaption><span>03</span>Recheck</figcaption><a class="zoom" href="../assets/img/ship-s-recheck.jpg"><img class="" src="../assets/img/ship-s-recheck.jpg" alt="Recheck" width="1565" height="325" loading="lazy" decoding="async"></a></figure></div></div></section>
+<section class="cs-text" id="s4"><h2 class="cs-label"><span>My role</span></h2><div class="cs-body"><ul class="chips"><li>Product strategy</li><li>Business model and pricing</li><li>Brand and logo</li><li>Visual design</li><li>AI audit pipeline</li><li>Full-stack build</li><li>Landing page and launch video</li></ul></div></section>
+<section class="cs-text" id="s5"><h2 class="cs-label"><span>Launch</span></h2><div class="cs-body"><p>Shipshape went live in December 2026. Every store gets a free preview of its top issues; a full check is $19.99 with no subscription. We launched it to English and Chinese seller communities, and we are now running user tests for the next round.</p></div></section>
+<figure class="cs-fig" style="--ar:1.5841"><div class="cs-row"><a class="zoom" href="../assets/img/ship-live-hero.jpg" style="flex-grow:1.5841" aria-label="Open image"><img class="" src="../assets/img/ship-live-hero.jpg" alt="Shipshape" width="1375" height="868" loading="lazy" decoding="async"></a></div><figcaption>shipshape.site</figcaption></figure>
+<section class="cs-text" id="s7"><h2 class="cs-label"><span>Reflection</span></h2><blockquote class="cs-quote">What makes a project matter is still a good idea and questions worth exploring. The more I develop my own taste, the more control I have over what I make and how it turns out.</blockquote></section>
+<p class="cs-note">Thanks to Lanna Hu, and to our instructors Christine Sheller and Trevor Greenleaf.</p>
+  </div>
+  <nav class="next" aria-label="Next project">
+    <a href="cassini-cda.html">
+      <span class="next-label">Next project</span>
+      <span class="next-title">Cassini CDA</span>
+    </a>
+  </nav>
+</article>
+</main>
+<div class="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></div>
+<script src="../assets/js/case.js" defer></script>
+<footer class="site-foot">
+  <span>Los Angeles, CA</span>
+  <span class="foot-mid"><a href="mailto:lynn1881073@gmail.com">Email</a><a href="https://www.linkedin.com/in/lynnliu3086">LinkedIn</a></span>
+  <span>© 2026 Lynn Liu</span>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/intro.js" defer></script>
+</body>
+</html>
