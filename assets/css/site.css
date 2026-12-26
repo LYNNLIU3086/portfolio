@@ -1287,8 +1287,3 @@ html.dark .mail-menu{background:#16171b;border-color:#26282e}
 html.dark .mail-menu button,html.dark .mail-menu a{color:#eee}
 html.dark .mail-menu button:hover,html.dark .mail-menu a:hover{background:rgba(255,255,255,.08)}
 
-/* L logo */
-.mark.mark-l{width:28px;height:28px;stroke:none;animation:none;transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.mark-l .m-bg{fill:#2b4ae8}
-.mark-l .m-l{fill:#fff}
-.wordmark:hover .mark.mark-l{transform:translateY(-1px) scale(1.04)}
