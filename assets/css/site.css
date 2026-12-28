@@ -1301,3 +1301,5 @@ html.dark .mail-menu button:hover,html.dark .mail-menu a:hover{background:rgba(2
   .filters button { flex: none; white-space: nowrap; padding: 6px 12px; font-size: 14px; }
 }
 .c-list .c-k { white-space: nowrap; margin-right: 16px; }
+
+.term-note { margin: 14px 0 0; font-size: 14px; color: var(--grey); letter-spacing: .01em; }

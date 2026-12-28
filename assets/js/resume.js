@@ -46,14 +46,14 @@
       form.hidden = true;
       btn.disabled = true; btn.setAttribute("aria-expanded", "false");
       done.textContent = zh
-        ? "谢谢！我收到了你的请求，会尽快把简历发到 " + mail + "。"
+        ? "收到啦，谢谢！"
         : "Thanks! I've got your request and will send my résumé to " + mail + " soon.";
       done.hidden = false;
     }).catch(function () {
       send.disabled = false;
       var link = "<a href=\"" + mailto + "\">" + EMAIL + "</a>";
       status.innerHTML = zh
-        ? "没有发送成功，你也可以直接发邮件到 " + link + "。"
+        ? "没发出去，可以直接发邮件到 " + link + " 找我。"
         : "That didn't go through. You can email me at " + link + " instead.";
     });
   });
