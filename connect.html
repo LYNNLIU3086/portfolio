@@ -14,8 +14,21 @@
 <section><h1>Lynn<br>Liu.</h1><p class="role">Creative Technologist</p><p class="intro">Exploring the intersections of design, AI and data visualization.</p></section>
 <nav class="links" aria-label="Connect with Lynn">
 <a class="link" href="https://www.linkedin.com/in/lynnliu3086/">LinkedIn <small>Connect</small></a>
-<a class="link" href="mailto:lynn1881073@gmail.com">Email <small>lynn1881073@gmail.com</small></a>
-<a class="link" href="https://lynnliu3086.github.io/portfolio/index.html">Portfolio <small>Selected work</small></a>
-<a class="link" href="https://lynnliu3086.github.io/portfolio/about.html">About <small>More about me</small></a>
-</nav></main></body>
+<a class="link" id="email" href="mailto:lynn1881073@gmail.com">Email <small aria-live="polite">lynn1881073@gmail.com</small></a>
+</nav></main>
+<script>
+// Tap copies the address; falls back to the mail app if copying is unavailable.
+(function(){
+  var link=document.getElementById("email"),label=link.querySelector("small"),address="lynn1881073@gmail.com",timer;
+  link.addEventListener("click",function(e){
+    if(!navigator.clipboard)return;
+    e.preventDefault();
+    navigator.clipboard.writeText(address).then(function(){
+      label.textContent="Email copied";clearTimeout(timer);
+      timer=setTimeout(function(){label.textContent=address},2000);
+    },function(){location.href=link.href});
+  });
+})();
+</script>
+</body>
 </html>
