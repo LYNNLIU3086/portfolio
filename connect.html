@@ -15,18 +15,18 @@
 <nav class="links" aria-label="Connect with Lynn">
 <a class="link" href="https://www.linkedin.com/in/lynnliu3086/">LinkedIn <small>Connect</small></a>
 <a class="link" id="email" href="mailto:lynn1881073@gmail.com">Email <small aria-live="polite">lynn1881073@gmail.com</small></a>
+<a class="link" href="https://wa.me/16265675250">WhatsApp <small>Message me</small></a>
 </nav></main>
 <script>
-// Tap copies the address; falls back to the mail app if copying is unavailable.
+// Tap copies the address, then the mailto link opens the visitor's default mail app.
 (function(){
   var link=document.getElementById("email"),label=link.querySelector("small"),address="lynn1881073@gmail.com",timer;
-  link.addEventListener("click",function(e){
+  link.addEventListener("click",function(){
     if(!navigator.clipboard)return;
-    e.preventDefault();
     navigator.clipboard.writeText(address).then(function(){
       label.textContent="Email copied";clearTimeout(timer);
       timer=setTimeout(function(){label.textContent=address},2000);
-    },function(){location.href=link.href});
+    },function(){});
   });
 })();
 </script>
