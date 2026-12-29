@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0c0c;--card:#1c1c1b;--ink:#f4f4f1;--soft:#a3a39d;--col:36%;--pad:22px}
+:root{--bg:#0c0c0c;--card:#1c1c1b;--ink:#f4f4f1;--soft:#a3a39d;--col:38%;--pad:22px}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 body,h1,p{margin:0}
@@ -26,24 +26,27 @@ main{
   height:min(calc(50svh - 18px),74vw,330px);padding:var(--pad);background:var(--card);border-radius:4px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.45);
 }
-/* Shared left edge (name, mark, labels) and shared second column (everything else). */
-.row{display:grid;grid-template-columns:var(--col) 1fr}
-h1{margin:-.13em 0 0 -.07em;font-size:clamp(50px,16vw,76px);font-weight:400;line-height:1;letter-spacing:-.045em;white-space:nowrap}
-.intro{grid-column:2;font-size:15px;line-height:1.4;color:var(--soft)}
-.mark{display:block;width:34px;height:34px;margin:1px 0 0 -4px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:square;overflow:visible}
-.mark .l2{stroke:#7486ff}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.mini{flex:none;width:22px;height:22px;margin:0 -3px 0 0}
-.role{font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.015em}
-.city{margin-top:3px;font-size:15px;color:var(--soft)}
-.links{margin-bottom:-10px}
-.link{align-items:center;min-height:42px;font-size:16px;letter-spacing:-.005em;color:var(--soft)}
-.link small{font-size:inherit;color:var(--ink)}
+/* Shared left edge, and one shared second column for contact and city. */
+.info{display:grid;grid-template-columns:var(--col) 1fr;font-size:16px;line-height:1.3;letter-spacing:-.01em}
+.links{margin-top:-8px}
+.link{display:flex;align-items:center;min-height:36px;width:max-content;max-width:100%}
+.link small{font-size:inherit;text-decoration:underline;text-decoration-color:#6b6b66;text-decoration-thickness:1px;text-underline-offset:4px}
 .link:active{opacity:.55}
 .link:focus-visible{outline:2px solid #aeceff;outline-offset:2px}
-@media (hover:hover){.link:hover small{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
-@media (max-width:360px){:root{--col:33%;--pad:16px}.link,.intro,.city{font-size:14px}.role{font-size:16px}}
-@media (max-height:520px){.link{min-height:36px}}
+@media (hover:hover){.link:hover small{text-decoration-color:currentColor}}
+.city{margin-top:8px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.intro{max-width:25ch;font-size:14px;line-height:1.4;color:var(--soft)}
+.mark{display:block;flex:none;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:square;overflow:visible}
+.mark .l2{stroke:#7486ff}
+.foot .mark{width:36px;height:36px;margin:0 -2px -1px 0}
+/* The name sits on the bottom edge; the small mark hangs at its top right, like a registered sign. */
+.name{justify-content:flex-end}
+.sign{display:flex;align-items:flex-start;gap:.02em;font-size:clamp(54px,18.6vw,90px)}
+h1{margin:0 0 -.12em -.07em;font-size:inherit;font-weight:400;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.sign .mark{width:.26em;height:.26em;margin:.1em 0 0 .08em}
+@media (max-width:360px){:root{--col:35%;--pad:16px}.info{font-size:14px}.intro{font-size:13px}}
+@media (max-height:520px){.link{min-height:30px}.links{margin-top:-6px}.city{margin-top:2px}.foot .mark{width:28px;height:28px}}
 @media (prefers-reduced-motion:no-preference){
   .back{transform-origin:50% 0;animation:unfold .8s .15s cubic-bezier(.2,.75,.25,1) backwards}
   @keyframes unfold{from{transform:rotateX(-86deg);filter:brightness(.4)}}
@@ -51,15 +54,19 @@ h1{margin:-.13em 0 0 -.07em;font-size:clamp(50px,16vw,76px);font-weight:400;line
 </style>
 </head>
 <body><main>
-<section class="card"><div class="top"><h1>Lynn Liu</h1><svg class="mark mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg></div>
-<div class="row"><p class="intro">Exploring the intersections of design, AI and data visualization.</p></div></section>
-<section class="card back">
-<div class="row"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><div><p class="role">Creative Technologist</p><p class="city">Los Angeles</p></div></div>
+<section class="card">
+<div class="info"><p>Creative<br>Technologist</p><div>
 <nav class="links" aria-label="Connect with Lynn">
-<a class="link row" href="https://www.linkedin.com/in/lynnliu3086/">LinkedIn <small>lynnliu3086</small></a>
-<a class="link row" id="email" href="mailto:lynn1881073@gmail.com">Email <small aria-live="polite">lynn1881073@gmail.com</small></a>
-<a class="link row" href="https://wa.me/16265675250">WhatsApp <small>Message me</small></a>
-</nav></section></main>
+<a class="link" href="https://www.linkedin.com/in/lynnliu3086/"><small>LinkedIn</small></a>
+<a class="link" id="email" href="mailto:lynn1881073@gmail.com" aria-label="Email lynn1881073@gmail.com"><small aria-live="polite">lynn1881073@gmail.com</small></a>
+<a class="link" href="https://wa.me/16265675250"><small>WhatsApp</small></a>
+</nav>
+<p class="city">Los Angeles<br>California</p></div></div>
+<div class="foot"><p class="intro">Exploring the intersections of design, AI and data visualization.</p>
+<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg></div>
+</section>
+<section class="card name back"><div class="sign"><h1>Lynn Liu</h1><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg></div></section>
+</main>
 <script>
 // Tap copies the address, then the mailto link opens the visitor's default mail app.
 (function(){
