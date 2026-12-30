@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0c0c">
+<meta name="theme-color" content="#eceef3">
 <meta name="description" content="Connect with Lynn Liu, a creative technologist in Los Angeles.">
 <title>Lynn Liu — Connect</title>
 <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0c0c;--card:#1c1c1b;--ink:#f4f4f1;--soft:#a3a39d;--col:36%;--pad:22px}
+:root{--bg:#eceef3;--card:#fff;--ink:#14172b;--soft:#6a6e82;--blue:#1a3bd6;--col:36%;--pad:22px}
 *{box-sizing:border-box}
 html{background:var(--bg);color:var(--ink);font-family:Geist,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 body,h1,p{margin:0}
@@ -24,14 +24,18 @@ main{
 .card{
   display:flex;flex-direction:column;justify-content:space-between;
   height:min(calc(50svh - 18px),74vw,330px);padding:var(--pad);background:var(--card);border-radius:4px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.45);
+  box-shadow:0 10px 26px rgba(20,30,90,.12);
 }
 /* Shared left edge (name, mark, labels) and shared second column (everything else). */
 .row{display:grid;grid-template-columns:var(--col) 1fr}
 h1{margin:-.13em 0 0 -.07em;font-size:clamp(50px,16vw,76px);font-weight:400;line-height:1;letter-spacing:-.045em;white-space:nowrap}
 .intro{grid-column:2;font-size:15px;line-height:1.4;color:var(--soft)}
 .mark{display:block;width:34px;height:34px;margin:1px 0 0 -4px;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:square;overflow:visible}
-.mark .l2{stroke:#7486ff}
+.mark .l2{stroke:var(--blue)}
+.front{background:var(--blue);color:#fff}
+.front .intro{color:#d3dbff}
+.front .mark{stroke:#fff}
+.front .mark .l2{stroke:#a8b8ff}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .mini{flex:none;width:22px;height:22px;margin:0 -3px 0 0}
 .role{font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.015em}
@@ -40,7 +44,7 @@ h1{margin:-.13em 0 0 -.07em;font-size:clamp(50px,16vw,76px);font-weight:400;line
 .link{align-items:center;min-height:42px;font-size:16px;letter-spacing:-.005em;color:var(--soft)}
 .link small{font-size:inherit;color:var(--ink)}
 .link:active{opacity:.55}
-.link:focus-visible{outline:2px solid #aeceff;outline-offset:2px}
+.link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (hover:hover){.link:hover small{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
 @media (max-width:360px){:root{--col:33%;--pad:16px}.link,.intro,.city{font-size:14px}.role{font-size:16px}}
 @media (max-height:520px){.link{min-height:36px}}
@@ -51,7 +55,7 @@ h1{margin:-.13em 0 0 -.07em;font-size:clamp(50px,16vw,76px);font-weight:400;line
 </style>
 </head>
 <body><main>
-<section class="card"><div class="top"><h1>Lynn Liu</h1><svg class="mark mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg></div>
+<section class="card front"><div class="top"><h1>Lynn Liu</h1><svg class="mark mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg></div>
 <div class="row"><p class="intro">Exploring the intersections of design, AI and data visualization.</p></div></section>
 <section class="card back">
 <div class="row"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v14h10"/><path class="l2" d="M19 21V7H9"/></svg><div><p class="role">Creative Technologist</p><p class="city">Los Angeles</p></div></div>
